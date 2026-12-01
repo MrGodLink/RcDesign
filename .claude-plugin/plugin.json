@@ -1,7 +1,7 @@
 {
   "name": "rc-design",
-  "description": "RcDesign — apply 10 UI design styles (Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism, Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI) to any page with one script and one CSS file.",
-  "version": "1.1.0",
+  "description": "RcDesign — apply 14 UI design styles (Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism, Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI, Aurora, Retro Pixel, Cyberpunk, Dark OLED) to any page with one script and one CSS file, plus tabs, accordion, dropdown, slider and skeleton components.",
+  "version": "1.2.0",
   "author": {
     "name": "Raffaele Catapano",
     "url": "https://github.com/MrGodLink"
@@ -22,7 +22,14 @@
     "maximalism",
     "liquid-glass",
     "bento-grid",
-    "spatial-ui"
+    "spatial-ui",
+    "aurora",
+    "retro-pixel",
+    "cyberpunk",
+    "dark-oled",
+    "tabs",
+    "accordion",
+    "dropdown"
   ],
   "skills": [
     "./skills/rc-design"
