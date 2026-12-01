@@ -3,21 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RcDesign Showcase - Tutti gli Stili</title>
-    <!-- Libreria RcDesign -->
-    <script src="https://cdn.jsdelivr.net/gh/MrGodLink/RcDesign/rc_design.js"></script>
-    
+    <title>RcDesign v1.2.0 – Showcase</title>
+    <!-- Libreria RcDesign (versione fissata) -->
+    <script src="https://cdn.jsdelivr.net/gh/MrGodLink/RcDesign@1.2.0/rc_design.js" defer></script>
+
     <style>
-        /* Layout base della showcase (non interferisce con le variabili --rc-*) */
-        :root {
-            --bg-page: #f4f4f5;
-            --text-page: #18181b;
-        }
-        [data-theme="dark"] {
-            --bg-page: #09090b;
-            --text-page: #fafafa;
-        }
-        
+        /* Layout della showcase (non interferisce con le variabili --rc-*) */
+        :root { --bg-page: #f4f4f5; --text-page: #18181b; }
+        [data-theme="dark"] { --bg-page: #09090b; --text-page: #fafafa; }
+
         body {
             margin: 0;
             font-family: system-ui, -apple-system, sans-serif;
@@ -31,6 +25,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
             margin-bottom: 2rem;
             padding-bottom: 1rem;
             border-bottom: 1px solid rgba(128, 128, 128, 0.2);
@@ -58,6 +54,9 @@
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            padding: 1.25rem;
+            border-radius: 24px;
+            min-width: 0;
         }
 
         .style-label {
@@ -68,141 +67,174 @@
             opacity: 0.7;
         }
 
-        /* Override specifico per rendere il modal visibile sopra tutto */
-        dialog.rc-modal {
-            z-index: 9999;
-        }
+        .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+        .row:last-child { margin-bottom: 0; }
+        .stack > * + * { margin-top: 16px; }
+
+        dialog.rc-modal { z-index: 9999; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>RcDesign v1.1.0 – Showcase Completa</h1>
-        <button class="theme-toggle" onclick="toggleTheme()">Cambia Tema (Chiaro/Scuro)</button>
+        <h1>RcDesign v1.2.0 – Showcase completa (14 stili)</h1>
+        <button class="theme-toggle" id="theme-toggle">Cambia tema (chiaro/scuro)</button>
     </header>
 
     <main class="showcase-grid" id="showcase">
-        <!-- I contenitori verranno generati via JS per mantenere il codice DRY, 
-             ma ognuno avrà l'attributo data-rc-style specifico -->
+        <!-- Le sezioni vengono generate via JS: ognuna ha il proprio data-rc-style -->
     </main>
 
-    <!-- Modal di esempio (nascosto di default) -->
-    <dialog class="rc-modal" id="demo-modal">
-        <div class="rc-panel" style="border: none; box-shadow: none; background: transparent;">
-            <h3>Conferma Azione</h3>
-            <p>Questo è un esempio di dialog.rc-modal stilizzato con lo stile attivo.</p>
-            <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">
-                <button class="rc-btn" onclick="document.getElementById('demo-modal').close()">Annulla</button>
-                <button class="rc-btn rc-btn--acc" onclick="document.getElementById('demo-modal').close(); RcDesign.toast('Azione confermata', {duration: 2500})">Conferma</button>
-            </div>
-        </div>
-    </dialog>
-
     <script>
-        // 1. Configurazione degli stili supportati dalla libreria
-        const styles = [
-            'skeuomorphism', 'neumorphism', 'glassmorphism', 'claymorphism', 
-            'brutalism', 'minimalism', 'maximalism', 'liquid-glass', 
-            'bento-grid', 'spatial-ui'
-        ];
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Gli stili arrivano dalla libreria: nessuna lista da tenere aggiornata
+            const styles = RcDesign.styles;
+            const container = document.getElementById('showcase');
 
-        // 2. Generazione dinamica della griglia di anteprima
-        const container = document.getElementById('showcase');
-        
-        styles.forEach(style => {
-            const section = document.createElement('section');
-            section.className = 'style-section';
-            // L'attributo data-rc-style attiva le variabili CSS specifiche della libreria
-            section.setAttribute('data-rc-style', style);
-            
-            // Contenuto specifico per bento-grid per dimostrare le classi di griglia
-            const isBento = style === 'bento-grid';
-            const innerHTML = isBento ? `
+            const bento = `
                 <div class="rc-bento">
                     <div class="rc-bento__item" data-span="2x1"><h3>Header 2x1</h3><p>Span orizzontale</p></div>
                     <div class="rc-bento__item" data-tint="acc"><h3>Accento</h3><p>Tinta primaria</p></div>
                     <div class="rc-bento__item" data-span="1x2"><h3>Sidebar 1x2</h3><p>Span verticale</p></div>
                     <div class="rc-bento__item"><h3>Normale</h3><p>Cella base</p></div>
                     <div class="rc-bento__item" data-tint="acc2"><h3>Accento 2</h3><p>Tinta secondaria</p></div>
-                </div>
-            ` : `
+                </div>`;
+
+            // 2. Card dei componenti di base
+            const base = (style) => `
                 <div class="rc-card rc-tilt">
-                    <h3>Titolo Card</h3>
+                    <h3>Titolo card</h3>
                     <p style="opacity: 0.8; margin-bottom: 16px;">Anteprima stile: <strong>${style}</strong></p>
-                    
-                    <div class="rc-seg" role="group" style="margin-bottom: 16px;">
-                        <button class="rc-seg__button" aria-checked="true">Giorno</button>
-                        <button class="rc-seg__button">Settimana</button>
-                        <button class="rc-seg__button">Mese</button>
+
+                    <div class="rc-seg" role="radiogroup" aria-label="Periodo" style="margin-bottom: 16px;">
+                        <button role="radio" aria-checked="true">Giorno</button>
+                        <button role="radio" aria-checked="false">Settimana</button>
+                        <button role="radio" aria-checked="false">Mese</button>
                     </div>
 
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+                    <div class="row">
                         <button class="rc-btn">Normale</button>
                         <button class="rc-btn rc-btn--acc">Accento</button>
                         <button class="rc-btn rc-btn--hi">Highlight</button>
                     </div>
 
-                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
-                        <button class="rc-switch" aria-checked="true" role="switch" title="Switch attivo"><i></i></button>
-                        <button class="rc-switch" aria-checked="false" role="switch" title="Switch inattivo"><i></i></button>
-                        <span class="rc-chip" aria-pressed="true">Chip Attivo</span>
-                        <span class="rc-chip">Chip</span>
+                    <div class="row" style="gap: 16px;">
+                        <button class="rc-switch" aria-checked="true" aria-label="Switch attivo"></button>
+                        <button class="rc-switch" aria-checked="false" aria-label="Switch inattivo"></button>
+                        <button class="rc-chip" aria-pressed="true">Chip attivo</button>
+                        <button class="rc-chip" aria-pressed="false">Chip</button>
                     </div>
 
-                    <div class="rc-bars" style="margin-bottom: 16px;">
-                        <i style="height: 40%"></i>
-                        <i style="height: 70%"></i>
-                        <i style="height: 50%"></i>
-                        <i style="height: 90%"></i>
-                        <i style="height: 65%"></i>
+                    <div class="rc-bars">
+                        <i style="height: 40%"></i><i style="height: 70%"></i><i style="height: 50%"></i><i style="height: 90%"></i><i style="height: 65%"></i>
                     </div>
 
-                    <div class="rc-nav" style="max-width: 320px; margin-bottom: 16px;">
-                        <a href="#" class="rc-nav__a" aria-current="true">
-                            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-                            Home
-                        </a>
-                        <a href="#" class="rc-nav__a">
-                            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                            Preferiti
-                        </a>
-                        <a href="#" class="rc-nav__a">
-                            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                            Profilo
-                        </a>
-                    </div>
+                    <nav class="rc-nav" style="max-width: 360px; margin-bottom: 16px;" aria-label="Navigazione demo">
+                        <a href="#" data-icon="home" aria-current="page">Home</a>
+                        <a href="#" data-icon="heart">Preferiti</a>
+                        <a href="#" data-icon="user">Profilo</a>
+                    </nav>
 
-                    <div style="display: flex; gap: 8px;">
-                        <button class="rc-btn rc-btn--block" onclick="RcDesign.toast('Notifica generata con successo!', {duration: 3000})">
-                            Attiva Toast
-                        </button>
-                        <button class="rc-btn rc-btn--block" onclick="document.getElementById('demo-modal').showModal()">
-                            Apri Modal
-                        </button>
+                    <div class="row">
+                        <button class="rc-btn rc-btn--block" data-toast="${style}">Attiva toast</button>
+                        <button class="rc-btn rc-btn--block" data-rc-open="modal-${style}">Apri modal</button>
                     </div>
                 </div>
-            `;
+                <dialog class="rc-modal" id="modal-${style}">
+                    <div class="rc-dlg">
+                        <header><h2>Conferma azione</h2></header>
+                        <p>Esempio di <code>dialog.rc-modal</code> con lo stile <strong>${style}</strong>.</p>
+                        <div class="row" style="justify-content: flex-end; margin-top: 16px;">
+                            <button class="rc-btn" data-rc-close>Annulla</button>
+                            <button class="rc-btn rc-btn--acc" data-rc-close data-toast="${style}">Conferma</button>
+                        </div>
+                    </div>
+                </dialog>`;
 
-            section.innerHTML = `<span class="style-label">${style}</span>${innerHTML}`;
-            container.appendChild(section);
+            // 3. Card dei componenti introdotti in 1.2.0
+            const extra = (style) => `
+                <div class="rc-card stack">
+                    <h3>Nuovi componenti</h3>
+
+                    <div class="rc-dd" id="dd-${style}">
+                        <button class="rc-btn" aria-haspopup="menu" aria-expanded="false">Azioni ▾</button>
+                        <div class="rc-dd__menu" role="menu" hidden>
+                            <button role="menuitem" data-value="Modifica">Modifica</button>
+                            <button role="menuitem" data-value="Duplica">Duplica</button>
+                            <button role="menuitem" disabled>Archivia</button>
+                            <button role="menuitem" data-value="Elimina">Elimina</button>
+                        </div>
+                    </div>
+                    <span id="picked-${style}" aria-live="polite"></span>
+
+                    <div class="rc-tabs">
+                        <div role="tablist" aria-label="Tab ${style}">
+                            <button role="tab" id="tab-${style}-1" aria-controls="panel-${style}-1" aria-selected="true">Uno</button>
+                            <button role="tab" id="tab-${style}-2" aria-controls="panel-${style}-2" aria-selected="false">Due</button>
+                            <button role="tab" id="tab-${style}-3" aria-controls="panel-${style}-3" aria-selected="false">Tre</button>
+                        </div>
+                        <div role="tabpanel" id="panel-${style}-1" aria-labelledby="tab-${style}-1">Pannello uno</div>
+                        <div role="tabpanel" id="panel-${style}-2" aria-labelledby="tab-${style}-2" hidden>Pannello due</div>
+                        <div role="tabpanel" id="panel-${style}-3" aria-labelledby="tab-${style}-3" hidden>Pannello tre</div>
+                    </div>
+
+                    <div class="rc-accordion" data-single>
+                        <details open><summary>Prima voce</summary><div class="rc-accordion__body">Una sola voce aperta alla volta (<code>data-single</code>).</div></details>
+                        <details><summary>Seconda voce</summary><div class="rc-accordion__body">Contenuto della seconda voce.</div></details>
+                    </div>
+
+                    <div>
+                        <label for="vol-${style}">Volume: <output id="out-${style}">40</output></label>
+                        <input type="range" class="rc-slider" id="vol-${style}" min="0" max="100" value="40" data-output="out-${style}">
+                    </div>
+
+                    <div class="rc-progress" role="progressbar" aria-label="Avanzamento" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" style="--rc-n: 65"><i></i></div>
+
+                    <input class="rc-input" type="text" placeholder="Campo di testo" aria-label="Campo di testo ${style}">
+
+                    <div class="row" aria-busy="true" style="flex-wrap: nowrap; gap: 14px;">
+                        <span class="rc-skeleton rc-skeleton--circle" style="flex: none;" aria-hidden="true"></span>
+                        <div style="flex: 1;">
+                            <span class="rc-skeleton rc-skeleton--text" aria-hidden="true"></span>
+                            <span class="rc-skeleton rc-skeleton--text" style="width: 60%;" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <span class="rc-tip" data-pos="bottom">
+                        <button class="rc-btn" aria-describedby="tip-${style}">Tooltip</button>
+                        <span id="tip-${style}" role="tooltip">Suggerimento (data-pos="bottom")</span>
+                    </span>
+                </div>`;
+
+            styles.forEach((style) => {
+                const section = document.createElement('section');
+                section.className = 'style-section';
+                // L'attributo data-rc-style attiva i token CSS dello stile
+                section.setAttribute('data-rc-style', style);
+                section.innerHTML = `<span class="style-label">${style}</span>${style === 'bento-grid' ? bento : base(style)}${extra(style)}`;
+                container.appendChild(section);
+
+                section.querySelector('.rc-dd').addEventListener('rc:select', (e) => {
+                    section.querySelector('[id^="picked-"]').textContent = 'Scelto: ' + e.detail.value;
+                });
+            });
+
+            // 4. Il toast vive su <body> e usa lo stile a livello di pagina (<html>)
+            container.addEventListener('click', (e) => {
+                const t = e.target.closest('[data-toast]');
+                if (!t) return;
+                RcDesign.toast('Azione eseguita (' + t.dataset.toast + ')', { duration: 2500 });
+            });
+
+            // 5. Collega il markup generato dinamicamente
+            RcDesign.refresh(document);
+
+            // 6. Tema globale chiaro/scuro (setColorMode imposta data-theme su <html>)
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                RcDesign.setColorMode(next);
+            });
         });
-
-        // 3. Inizializzazione esplicita della libreria
-        // La libreria si auto-inizializza, ma chiamare init() garantisce l'elaborazione degli elementi dinamici
-        document.addEventListener('DOMContentLoaded', () => {
-            RcDesign.init();
-        });
-
-        // 4. Gestione del tema globale (Chiaro/Scuro)
-        function toggleTheme() {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-theme');
-            const next = current === 'light' ? 'dark' : 'light';
-            html.setAttribute('data-theme', next);
-            
-            // Aggiorna anche le istanze RcDesign se necessario
-            RcDesign.setColorMode(next);
-        }
     </script>
 </body>
 </html>
