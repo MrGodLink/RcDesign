@@ -1,5 +1,5 @@
 /*!
- * RcDesign — 10 design-style engine (readable source, for maintenance)
+ * RcDesign — 14 design-style engine (readable source, for maintenance)
  * Author: Raffaele Catapano — https://github.com/MrGodLink
  * Repository: https://github.com/MrGodLink/RcDesign
  * License: MIT
@@ -10,6 +10,7 @@
   --rc-h: 48px;
   --rc-gap: 20px;
   --rc-ease: cubic-bezier(.3,1.6,.5,1);
+  --rc-bg-img: none;
 }
 :root[data-theme="light"]{ color-scheme: light }
 :root[data-theme="dark"]{ color-scheme: dark }
@@ -222,6 +223,93 @@
   --rc-tilt-light: 1;
 }
 
+/* ---------------------------------------------------------------------
+ * Theme 11 — Aurora: animated gradient glow behind frosted panes (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="aurora"]{
+  color-scheme: dark;
+  --rc-bg:#070b1c;        --rc-bg-d:#070b1c;
+  --rc-bg-img: radial-gradient(60% 50% at 15% 10%, rgba(94,242,201,.38), transparent 70%), radial-gradient(55% 55% at 85% 20%, rgba(160,107,255,.42), transparent 70%), radial-gradient(60% 60% at 60% 95%, rgba(255,92,170,.32), transparent 70%);
+  --rc-surf: rgba(255,255,255,.08);  --rc-surf-d: rgba(255,255,255,.08);
+  --rc-ink:#f4f7ff;       --rc-ink-d:#f4f7ff;
+  --rc-acc:#5ef2c9;       --rc-acc2:#a06bff;
+  --rc-onacc:#04121a;     --rc-onacc2:#0b0620;
+  --rc-surf-solid:#141a33;
+  --rc-radius:20px;
+  --rc-border: 1px solid rgba(255,255,255,.18);
+  --rc-border-d: 1px solid rgba(255,255,255,.18);
+  --rc-blur: blur(16px) saturate(140%);
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 60%);
+  --rc-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 40px -20px rgba(0,0,0,.7);
+  --rc-shadow-in: inset 0 2px 8px rgba(0,0,0,.45);
+  --rc-font-d: system-ui, -apple-system, sans-serif;
+  --rc-font-b: system-ui, -apple-system, sans-serif;
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 12 — Retro Pixel: 8-bit bevels, monospace, stepped motion
+ * ------------------------------------------------------------------- */
+[data-rc-style="retro-pixel"]{
+  --rc-bg:#fbf0d0;        --rc-bg-d:#14102b;
+  --rc-surf:#fff8e1;      --rc-surf-d:#231b4a;
+  --rc-ink:#2a1f4d;       --rc-ink-d:#fbf0d0;
+  --rc-acc:#ff5c8a;       --rc-acc2:#3ac7ff;
+  --rc-onacc:#2a1f4d;
+  --rc-radius:0px;
+  --rc-border: 4px solid var(--rc-ink);
+  --rc-border-d: 4px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: inset 4px 4px 0 0 rgba(255,255,255,.35), inset -4px -4px 0 0 rgba(0,0,0,.2), 4px 4px 0 0 var(--rc-ink);
+  --rc-shadow-in: inset 4px 4px 0 0 rgba(0,0,0,.3);
+  --rc-font-d: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --rc-font-b: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --rc-ease: steps(4, end);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 13 — Cyberpunk: neon edges on near-black, grid backdrop (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="cyberpunk"]{
+  color-scheme: dark;
+  --rc-bg:#07070f;        --rc-bg-d:#07070f;
+  --rc-bg-img: linear-gradient(rgba(0,240,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,.06) 1px, transparent 1px);
+  --rc-surf:#11111d;      --rc-surf-d:#11111d;
+  --rc-ink:#e8f9ff;       --rc-ink-d:#e8f9ff;
+  --rc-acc:#fcee0a;       --rc-acc2:#ff2a6d;
+  --rc-onacc:#07070f;     --rc-onacc2:#07070f;
+  --rc-radius:4px;
+  --rc-border: 1px solid rgba(0,240,255,.55);
+  --rc-border-d: 1px solid rgba(0,240,255,.55);
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(135deg, rgba(0,240,255,.1), rgba(255,42,109,.06) 60%, rgba(0,0,0,0));
+  --rc-shadow: 0 0 0 1px rgba(0,240,255,.12), 0 0 22px -4px rgba(0,240,255,.45);
+  --rc-shadow-in: inset 0 0 14px rgba(255,42,109,.55);
+  --rc-font-d: "Rajdhani", "Orbitron", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rc-font-b: "Rajdhani", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 14 — Dark OLED: true black, hairlines, no shadow (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="dark-oled"]{
+  color-scheme: dark;
+  --rc-bg:#000000;        --rc-bg-d:#000000;
+  --rc-surf:#0b0b0d;      --rc-surf-d:#0b0b0d;
+  --rc-ink:#e8e8ec;       --rc-ink-d:#e8e8ec;
+  --rc-acc:#6ea8ff;       --rc-acc2:#c084fc;
+  --rc-onacc:#000000;     --rc-onacc2:#000000;
+  --rc-radius:16px;
+  --rc-border: 1px solid rgba(255,255,255,.1);
+  --rc-border-d: 1px solid rgba(255,255,255,.1);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: none;
+  --rc-shadow-in: inset 0 0 0 1px rgba(255,255,255,.18);
+  --rc-font-d: system-ui, -apple-system, sans-serif;
+  --rc-font-b: system-ui, -apple-system, sans-serif;
+}
+
 /* Dark mode — i token -d vengono rimappati su quelli base, cosi' TUTTI i
    componenti (non solo lo sfondo) seguono OS o data-theme="dark" forzato.
    Ogni tema deve definire bg-d, surf-d, ink-d, border-d. */
@@ -299,6 +387,7 @@
 }
 
 [data-rc-style]{ background: var(--rc-bg); color: var(--rc-ink); }
+[data-rc-style]{ background-image: var(--rc-bg-img) }
 
 /* =====================================================================
  * Shared components — one structural pattern, ten token palettes
@@ -399,6 +488,85 @@ dialog.rc-modal h2{ margin:0; font-family: var(--rc-font-d) }
 [data-rc-style="brutalism"] :is(.rc-switch,.rc-switch i,.rc-chip,.rc-delta){ border-radius:0 }
 
 [data-rc-style="maximalism"] .rc-card,[data-rc-style="maximalism"] .rc-panel,[data-rc-style="maximalism"] .rc-price{ background-image: var(--rc-pattern,none); background-size:14px 14px }
+
+/* ---- v1.2 — tooltip placement: .rc-tip[data-pos="bottom|left|right"] (default: top) ---- */
+.rc-tip[data-pos="bottom"] [role="tooltip"]{ bottom:auto; top:calc(100% + 12px); translate:-50% -6px }
+.rc-tip[data-pos="bottom"]:hover [role="tooltip"],.rc-tip[data-pos="bottom"]:focus-within [role="tooltip"]{ translate:-50% 0 }
+.rc-tip[data-pos="right"] [role="tooltip"]{ left:calc(100% + 12px); bottom:auto; top:50%; translate:-6px -50% }
+.rc-tip[data-pos="right"]:hover [role="tooltip"],.rc-tip[data-pos="right"]:focus-within [role="tooltip"]{ translate:0 -50% }
+.rc-tip[data-pos="left"] [role="tooltip"]{ left:auto; right:calc(100% + 12px); bottom:auto; top:50%; translate:6px -50% }
+.rc-tip[data-pos="left"]:hover [role="tooltip"],.rc-tip[data-pos="left"]:focus-within [role="tooltip"]{ translate:0 -50% }
+
+/* ---- v1.2 — tabs ---- */
+.rc-tabs [role="tablist"]{ display:flex; gap:2px; padding:4px; overflow-x:auto; border-radius:var(--rc-radius); background:var(--rc-surf); border:var(--rc-border,none); box-shadow:var(--rc-shadow-in) }
+.rc-tabs [role="tab"]{ flex:none; min-height:40px; padding:0 18px; border:0; border-radius:inherit; background:none; color:var(--rc-ink); font:700 15px var(--rc-font-b); cursor:pointer; white-space:nowrap }
+.rc-tabs [role="tab"][aria-selected="true"]{ background:var(--rc-acc); color:var(--rc-onacc); box-shadow:var(--rc-shadow) }
+.rc-tabs [role="tabpanel"]{ margin-top:var(--rc-gap); padding:22px; border-radius:var(--rc-radius-lg,var(--rc-radius)); background:var(--rc-surf); border:var(--rc-border,none); color:var(--rc-ink);
+  backdrop-filter:var(--rc-blur,none); -webkit-backdrop-filter:var(--rc-blur,none); box-shadow:var(--rc-shadow) }
+.rc-tabs [role="tabpanel"][hidden]{ display:none }
+
+/* ---- v1.2 — accordion: <div class="rc-accordion" [data-single]><details><summary>..</summary><div class="rc-accordion__body">..</div></details></div> ---- */
+.rc-accordion{ display:grid; gap:10px }
+.rc-accordion details{ border-radius:var(--rc-radius-lg,var(--rc-radius)); background:var(--rc-surf); border:var(--rc-border,none); color:var(--rc-ink);
+  backdrop-filter:var(--rc-blur,none); -webkit-backdrop-filter:var(--rc-blur,none); box-shadow:var(--rc-shadow) }
+.rc-accordion summary{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:var(--rc-h); padding:12px 20px; font:700 16px var(--rc-font-b); cursor:pointer; list-style:none }
+.rc-accordion summary::-webkit-details-marker{ display:none }
+.rc-accordion summary::after{ content:""; flex:none; width:9px; height:9px; margin-top:-4px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; rotate:45deg; transition:rotate .25s var(--rc-ease) }
+.rc-accordion details[open] summary::after{ rotate:-135deg; margin-top:4px }
+.rc-accordion__body{ padding:0 20px 18px }
+.rc-accordion details[open] .rc-accordion__body{ animation: rc-acc-in .25s var(--rc-ease) }
+@keyframes rc-acc-in{ from{ opacity:0; transform:translateY(-6px) } to{ opacity:1; transform:translateY(0) } }
+
+/* ---- v1.2 — dropdown: <div class="rc-dd" [data-align="end"]><button aria-haspopup="menu" aria-expanded="false">..</button><div class="rc-dd__menu" role="menu" hidden><button role="menuitem">..</button></div></div> ---- */
+.rc-dd{ position:relative; display:inline-block }
+.rc-dd__menu{ position:absolute; z-index:20; top:calc(100% + 8px); left:0; min-width:100%; display:grid; gap:2px; padding:6px; border-radius:var(--rc-radius-lg,var(--rc-radius)); background:var(--rc-surf); border:var(--rc-border,none); color:var(--rc-ink);
+  backdrop-filter:var(--rc-blur,none); -webkit-backdrop-filter:var(--rc-blur,none); box-shadow:var(--rc-shadow) }
+.rc-dd__menu[hidden]{ display:none }
+.rc-dd[data-align="end"] .rc-dd__menu{ left:auto; right:0 }
+.rc-dd__menu [role="menuitem"]{ display:flex; align-items:center; min-height:40px; padding:0 14px; border:0; border-radius:min(12px,var(--rc-radius)); background:none; color:inherit; font:700 15px var(--rc-font-b); text-align:left; white-space:nowrap; cursor:pointer }
+.rc-dd__menu [role="menuitem"]:is(:hover,:focus){ background:var(--rc-acc); color:var(--rc-onacc) }
+.rc-dd__menu [role="menuitem"][disabled]{ opacity:.45; cursor:not-allowed }
+
+/* ---- v1.2 — slider: <input type="range" class="rc-slider" [data-output="id"]> ---- */
+.rc-slider{ --rc-n:50; -webkit-appearance:none; appearance:none; display:block; width:100%; height:28px; margin:0; background:none; cursor:pointer }
+.rc-slider::-webkit-slider-runnable-track{ box-sizing:border-box; height:12px; border-radius:var(--rc-sr,999px); outline:var(--rc-sline,2px solid rgba(128,128,128,.4)); box-shadow:var(--rc-shadow-in);
+  background: linear-gradient(var(--rc-acc),var(--rc-acc)) 0 0 / calc(var(--rc-n) * 1% + (14px - var(--rc-n) * .28px)) 100% no-repeat, var(--rc-surf) }
+.rc-slider::-webkit-slider-thumb{ -webkit-appearance:none; box-sizing:border-box; width:28px; height:28px; margin-top:-8px; border:3px solid var(--rc-bg); border-radius:var(--rc-sr,50%); background:var(--rc-ink) }
+.rc-slider::-moz-range-track{ box-sizing:border-box; height:12px; border:0; border-radius:var(--rc-sr,999px); outline:var(--rc-sline,2px solid rgba(128,128,128,.4)); box-shadow:var(--rc-shadow-in); background:var(--rc-surf) }
+.rc-slider::-moz-range-progress{ height:12px; border-radius:var(--rc-sr,999px); background:var(--rc-acc) }
+.rc-slider::-moz-range-thumb{ box-sizing:border-box; width:28px; height:28px; border:3px solid var(--rc-bg); border-radius:var(--rc-sr,50%); background:var(--rc-ink) }
+[data-rc-style="brutalism"] .rc-slider,[data-rc-style="retro-pixel"] .rc-slider{ --rc-sr:0; --rc-sline:3px solid var(--rc-ink) }
+
+/* ---- v1.2 — skeleton loader: .rc-skeleton (+ --text | --circle | --block) ---- */
+.rc-skeleton{ display:block; width:100%; height:1em; border-radius:min(12px,var(--rc-radius));
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.28) 50%, transparent 80%) 0 0 / 200% 100% no-repeat, rgba(128,128,128,.22);
+  animation: rc-shimmer 1.4s linear infinite }
+.rc-skeleton--text{ margin:.55em 0 }
+.rc-skeleton--circle{ width:48px; height:48px; border-radius:50% }
+.rc-skeleton--block{ height:96px }
+@keyframes rc-shimmer{ from{ background-position:200% 0 } to{ background-position:-200% 0 } }
+
+/* ---- v1.2 — text input + progress bar (set --rc-n: 0..100 on .rc-progress) ---- */
+.rc-input{ width:100%; min-height:var(--rc-h); padding:0 16px; border-radius:var(--rc-radius); border:var(--rc-border,none); background:var(--rc-surf); color:var(--rc-ink); font:600 16px var(--rc-font-b); box-shadow:var(--rc-shadow-in) }
+.rc-input::placeholder{ color:var(--rc-ink); opacity:.55 }
+.rc-progress{ height:14px; overflow:hidden; border-radius:999px; background:var(--rc-surf); border:var(--rc-border,none); box-shadow:var(--rc-shadow-in) }
+.rc-progress i{ display:block; height:100%; width:calc(var(--rc-n,0) * 1%); border-radius:inherit; background:var(--rc-acc); transition:width .4s var(--rc-ease) }
+
+/* ---- v1.2 — per-style adjustments for the 4 new themes ---- */
+[data-rc-style="aurora"]{ background-size:140% 140%; background-repeat:no-repeat; animation: rc-aurora 22s ease-in-out infinite alternate }
+:root[data-rc-style="aurora"]{ background-attachment:fixed }
+@keyframes rc-aurora{ from{ background-position:0% 0%, 100% 0%, 50% 100% } to{ background-position:100% 100%, 0% 100%, 50% 0% } }
+@media (prefers-reduced-motion: reduce){ [data-rc-style="aurora"]{ animation:none } }
+
+[data-rc-style="retro-pixel"] .rc-btn--acc,[data-rc-style="retro-pixel"] .rc-btn--hi{ border-color: var(--rc-ink) }
+[data-rc-style="retro-pixel"] :is(.rc-switch,.rc-switch i,.rc-chip,.rc-delta,.rc-progress,.rc-progress i,.rc-skeleton--circle){ border-radius:0 }
+
+[data-rc-style="cyberpunk"]{ background-size:32px 32px }
+[data-rc-style="cyberpunk"] :is(.rc-btn,.rc-seg button,.rc-chip,.rc-tabs [role="tab"],.rc-accordion summary){ text-transform:uppercase; letter-spacing:.08em }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .rc-dd__menu,.rc-tabs [role="tabpanel"],.rc-accordion details{ background-color: var(--rc-surf-solid, var(--rc-surf)) }
+}
 
 @media (prefers-reduced-motion: reduce){ [data-rc-style] *,[data-rc-style] *::before,[data-rc-style] *::after{ transition:none!important; animation:none!important } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){

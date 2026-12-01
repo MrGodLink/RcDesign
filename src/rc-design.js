@@ -1,7 +1,8 @@
 /*!
- * RcDesign — a single-file engine for 10 UI design styles:
+ * RcDesign — a single-file engine for 14 UI design styles:
  * Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism,
- * Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI.
+ * Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI,
+ * Aurora, Retro Pixel, Cyberpunk, Dark OLED.
  *
  * Author: Raffaele Catapano — https://github.com/MrGodLink
  * Repository: https://github.com/MrGodLink/RcDesign
@@ -15,12 +16,13 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
 
   var STYLES = [
     'skeuomorphism', 'neumorphism', 'glassmorphism', 'claymorphism',
     'brutalism', 'minimalism', 'maximalism', 'liquid-glass',
-    'bento-grid', 'spatial-ui'
+    'bento-grid', 'spatial-ui',
+    'aurora', 'retro-pixel', 'cyberpunk', 'dark-oled'
   ];
 
   var ICONS = {
@@ -234,6 +236,125 @@
     });
   }
 
+  /* ---- tabs ---------------------------------------------------------------- */
+
+  function setupTabs(box) {
+    if (box.__rcReady) return;
+    box.__rcReady = true;
+    var list = box.querySelector(':scope > [role="tablist"]');
+    if (!list) return;
+    var tabs = qsa('[role="tab"]', list);
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (p) p.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? (i + 1) % tabs.length
+          : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (n === -1) return;
+        e.preventDefault();
+        select(n, true);
+      });
+    });
+    var start = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+    select(start === -1 ? 0 : start);
+  }
+
+  /* ---- accordion (<details>; data-single = one open at a time) -------------- */
+
+  function setupAccordion(acc) {
+    if (acc.__rcReady) return;
+    acc.__rcReady = true;
+    if (!acc.hasAttribute('data-single')) return;
+    acc.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d.open) return;
+      qsa(':scope > details', acc).forEach(function (o) { if (o !== d) o.open = false; });
+    }, true);
+  }
+
+  /* ---- dropdown menu: emits "rc:select" {value, item} on the .rc-dd -------- */
+
+  function setupDropdown(dd) {
+    if (dd.__rcReady) return;
+    dd.__rcReady = true;
+    var btn = qs('[aria-haspopup]', dd), menu = qs('[role="menu"]', dd);
+    if (!btn || !menu) return;
+    function items() { return qsa('[role="menuitem"]:not([disabled])', menu); }
+    function isOpen() { return !menu.hidden; }
+    function open(at) {
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      var list = items();
+      if (at !== null && list.length) list[at < 0 ? list.length - 1 : at].focus();
+    }
+    function close(back) {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (back) btn.focus();
+    }
+    close(false);
+    btn.addEventListener('click', function (e) {
+      if (isOpen()) close(false);
+      else open(e.detail === 0 ? 0 : null); /* detail 0 = keyboard-activated click */
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      open(e.key === 'ArrowDown' ? 0 : -1);
+    });
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); }
+    });
+    menu.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') { close(false); return; }
+      var list = items(), i = list.indexOf(document.activeElement);
+      if (!list.length) return;
+      var n = e.key === 'ArrowDown' ? (i + 1) % list.length
+        : e.key === 'ArrowUp' ? (i - 1 + list.length) % list.length
+        : e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : -1;
+      if (n === -1) return;
+      e.preventDefault();
+      list[n].focus();
+    });
+    menu.addEventListener('click', function (e) {
+      var item = e.target.closest('[role="menuitem"]');
+      if (!item || item.disabled) return;
+      close(true);
+      dd.dispatchEvent(new CustomEvent('rc:select', {
+        bubbles: true,
+        detail: { value: item.dataset.value || item.textContent.trim(), item: item }
+      }));
+    });
+    document.addEventListener('click', function (e) {
+      if (isOpen() && !dd.contains(e.target)) close(false);
+    });
+  }
+
+  /* ---- slider: fill level (--rc-n) + optional live value in data-output ----- */
+
+  function setupSlider(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    var out = el.dataset.output ? document.getElementById(el.dataset.output) : null;
+    function sync() {
+      var min = Number(el.min || 0), max = Number(el.max || 100);
+      el.style.setProperty('--rc-n', String(max > min ? (el.value - min) / (max - min) * 100 : 0));
+      if (out) out.textContent = el.value;
+    }
+    el.addEventListener('input', sync);
+    sync();
+  }
+
   /* ---- scan / refresh: wire up any matching elements in `root` -------------- */
 
   function refresh(root) {
@@ -242,6 +363,10 @@
     qsa('.rc-switch', root).forEach(setupSwitch);
     qsa('.rc-chip', root).forEach(setupChip);
     qsa('.rc-tilt', root).forEach(setupTilt);
+    qsa('.rc-tabs', root).forEach(setupTabs);
+    qsa('.rc-accordion', root).forEach(setupAccordion);
+    qsa('.rc-dd', root).forEach(setupDropdown);
+    qsa('.rc-slider', root).forEach(setupSlider);
     setupModalTriggers(root);
   }
 
