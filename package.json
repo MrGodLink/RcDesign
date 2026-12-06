@@ -1,7 +1,7 @@
 {
   "name": "rc-design",
-  "version": "1.2.0",
-  "description": "A single-file engine for 14 UI design styles: Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism, Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI, Aurora, Retro Pixel, Cyberpunk and Dark OLED — plus tabs, accordion, dropdown, slider, skeleton loader, input and progress components.",
+  "version": "1.4.0",
+  "description": "A single-file engine for 47 UI design styles — Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism, Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI, Aurora, Retro Pixel, Cyberpunk, Dark OLED, Swiss, Surrealism, Neo-Brutalism, Neo-Classic, Scrapbook, Sketchup, Luxury, Editorial, Y2K, Ethereal, Bohemian, Anthropomorphic, Victorian, Cybercore, Synthwave, Graffiti, Gothic, Mixed Media, Wabi-Sabi, Art Deco, Bauhaus, Memphis, Vaporwave, Steampunk, Art Nouveau, De Stijl, Material, Frutiger Aero, Dark Academia, Cottagecore, Kawaii, Pop Art and Holographic — plus tabs, accordion, dropdown, slider, skeleton loader, input, progress, tooltip, modal, toast, bento grid and 3D tilt components.",
   "main": "rc_design.js",
   "style": "rc_design.css",
   "files": [
@@ -9,11 +9,14 @@
     "rc_design.css",
     "src",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "README.it.md"
   ],
   "scripts": {
     "build": "node build/build.mjs",
-    "test": "node build/smoke-test.mjs"
+    "test": "node build/smoke-test.mjs",
+    "dev": "serve -l 5173 .",
+    "prepublishOnly": "npm run build && npm test"
   },
   "author": {
     "name": "Raffaele Catapano",
@@ -25,10 +28,21 @@
     "url": "https://github.com/MrGodLink/RcDesign.git"
   },
   "homepage": "https://github.com/MrGodLink/RcDesign",
+  "bugs": {
+    "url": "https://github.com/MrGodLink/RcDesign/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "keywords": [
     "design-system",
     "css",
     "ui",
+    "ui-library",
+    "theme-engine",
+    "no-markup",
+    "dark-mode",
+    "accessibility",
     "skeuomorphism",
     "neumorphism",
     "glassmorphism",
@@ -43,15 +57,55 @@
     "retro-pixel",
     "cyberpunk",
     "dark-oled",
-    "dark-mode",
+    "swiss",
+    "surrealism",
+    "neo-brutalism",
+    "neo-classic",
+    "scrapbook",
+    "sketchup",
+    "luxury",
+    "editorial",
+    "y2k",
+    "ethereal",
+    "bohemian",
+    "anthropomorphic",
+    "victorian",
+    "cybercore",
+    "synthwave",
+    "graffiti",
+    "gothic",
+    "mixed-media",
+    "wabi-sabi",
+    "art-deco",
+    "bauhaus",
+    "memphis",
+    "vaporwave",
+    "steampunk",
+    "art-nouveau",
+    "de-stijl",
+    "material",
+    "frutiger-aero",
+    "dark-academia",
+    "cottagecore",
+    "kawaii",
+    "pop-art",
+    "holographic",
     "tabs",
     "accordion",
-    "dropdown"
+    "dropdown",
+    "slider",
+    "skeleton",
+    "progress",
+    "tooltip",
+    "modal",
+    "toast",
+    "tilt"
   ],
   "devDependencies": {
     "clean-css": "^5.3.3",
-    "javascript-obfuscator": "^5.10.1",
+    "javascript-obfuscator": "^5.11.0",
     "jsdom": "^31.0.1",
+    "serve": "^14.2.8",
     "terser": "^5.51.4"
   }
 }
