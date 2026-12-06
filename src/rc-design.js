@@ -1,8 +1,13 @@
 /*!
- * RcDesign — a single-file engine for 14 UI design styles:
+ * RcDesign — a single-file engine for 47 UI design styles:
  * Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism,
  * Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI,
- * Aurora, Retro Pixel, Cyberpunk, Dark OLED.
+ * Aurora, Retro Pixel, Cyberpunk, Dark OLED,
+ * Swiss, Surrealism, Neo-Brutalism, Neo-Classic, Scrapbook, SketchUp,
+ * Luxury, Editorial, Y2K, Ethereal, Bohemian, Anthropomorphic, Victorian,
+ * Cybercore, Synthwave, Graffiti, Gothic, Mixed Media, Wabi-Sabi,
+ * Art Deco, Bauhaus, Memphis, Vaporwave, Steampunk, Art Nouveau, De Stijl,
+ * Material, Frutiger Aero, Dark Academia, Cottagecore, Kawaii, Pop Art, Holographic.
  *
  * Author: Raffaele Catapano — https://github.com/MrGodLink
  * Repository: https://github.com/MrGodLink/RcDesign
@@ -16,13 +21,26 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.4.0';
 
+  // The full registry. use(name) / init({style:name}) validate against this,
+  // and examples/demo.html reads RcDesign.styles to auto-showcase every entry.
+  // Keep this list in sync with the [data-rc-style="..."] blocks in rc-design.css.
   var STYLES = [
+    /* ---- 14 original (v1.0) ---- */
     'skeuomorphism', 'neumorphism', 'glassmorphism', 'claymorphism',
     'brutalism', 'minimalism', 'maximalism', 'liquid-glass',
     'bento-grid', 'spatial-ui',
-    'aurora', 'retro-pixel', 'cyberpunk', 'dark-oled'
+    'aurora', 'retro-pixel', 'cyberpunk', 'dark-oled',
+    /* ---- 19 added in v1.3 ---- */
+    'swiss', 'surrealism', 'neo-brutalism', 'neo-classic', 'scrapbook',
+    'sketchup', 'luxury', 'editorial', 'y2k', 'ethereal', 'bohemian',
+    'anthropomorphic', 'victorian', 'cybercore', 'synthwave', 'graffiti',
+    'gothic', 'mixed-media', 'wabi-sabi',
+    /* ---- 14 added in v1.4 ---- */
+    'art-deco', 'bauhaus', 'memphis', 'vaporwave', 'steampunk',
+    'art-nouveau', 'de-stijl', 'material', 'frutiger-aero', 'dark-academia',
+    'cottagecore', 'kawaii', 'pop-art', 'holographic'
   ];
 
   var ICONS = {

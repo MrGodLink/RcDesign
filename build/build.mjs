@@ -12,7 +12,7 @@
  *                     inline, then minified and name-mangled so the
  *                     file is a single self-contained <script src="">.
  *
- * Only the ~24 CSS custom properties that are purely internal to the
+ * Only the ~47 CSS custom properties that are purely internal to the
  * stylesheet (the per-theme design tokens) are renamed. The three
  * properties JS writes directly at runtime (--rc-i, --rc-rx, --rc-ry)
  * and every public class/attribute used in markup (.rc-btn, .rc-nav,
@@ -38,7 +38,7 @@ const OUT_CSS = path.join(root, 'rc_design.css');
 const OUT_JS = path.join(root, 'rc_design.js');
 
 const BANNER =
-  '/*! RcDesign v1.1.0 | (c) 2026 Raffaele Catapano | ' +
+  '/*! RcDesign v1.4.0 | (c) 2026 Raffaele Catapano | ' +
   'https://github.com/MrGodLink/RcDesign | MIT License */';
 
 // Custom properties that are a live contract between the CSS and the

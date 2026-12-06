@@ -3,9 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RcDesign v1.2.0 – Showcase</title>
-    <!-- Libreria RcDesign (versione fissata) -->
-    <script src="https://cdn.jsdelivr.net/gh/MrGodLink/RcDesign@1.2.0/rc_design.js" defer></script>
+    <title>RcDesign v1.4.0 – Showcase</title>
+    <!-- Sviluppo/integrazione: carica direttamente i SORGENTI (src/), così la
+         showcase mostra tutti i 47 stili SENZA dover lanciare `npm run build`.
+           - src/rc-design.css  fornisce i token CSS
+             (il JS sorgente ha CSS_TEXT vuoto, quindi il <link> è necessario).
+           - src/rc-design.js   fornisce l'engine + RcDesign.styles (47).
+         In produzione, dopo `npm run build`, sostituisci queste due righe con
+         il singolo tag (il build embedda il CSS, il <link> non serve più):
+           <script src="https://cdn.jsdelivr.net/gh/MrGodLink/RcDesign@1.4.0/rc_design.js" defer></script>
+    -->
+    <link rel="stylesheet" href="../src/rc-design.css">
+    <script src="../src/rc-design.js" defer></script>
 
     <style>
         /* Layout della showcase (non interferisce con le variabili --rc-*) */
@@ -77,7 +86,7 @@
 <body>
 
     <header>
-        <h1>RcDesign v1.2.0 – Showcase completa (14 stili)</h1>
+        <h1>RcDesign v1.4.0 – Showcase completa (47 stili)</h1>
         <button class="theme-toggle" id="theme-toggle">Cambia tema (chiaro/scuro)</button>
     </header>
 

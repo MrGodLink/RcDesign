@@ -1,5 +1,5 @@
 /*!
- * RcDesign — 14 design-style engine (readable source, for maintenance)
+ * RcDesign — 47 design-style engine (readable source, for maintenance)
  * Author: Raffaele Catapano — https://github.com/MrGodLink
  * Repository: https://github.com/MrGodLink/RcDesign
  * License: MIT
@@ -11,6 +11,12 @@
   --rc-gap: 20px;
   --rc-ease: cubic-bezier(.3,1.6,.5,1);
   --rc-bg-img: none;
+  /* Subtle paper grain shared by scrapbook, victorian, graffiti,
+     mixed-media, wabi-sabi, gothic and the v1.4 dark-academia theme.
+     Each style scales it through its own background-size layer.
+     v1.4: previously referenced but undefined — now provided so the
+     intended grain actually renders. */
+  --rc-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
 :root[data-theme="light"]{ color-scheme: light }
 :root[data-theme="dark"]{ color-scheme: dark }
@@ -309,10 +315,831 @@
   --rc-font-d: system-ui, -apple-system, sans-serif;
   --rc-font-b: system-ui, -apple-system, sans-serif;
 }
+/* ---------------------------------------------------------------------
+ * Theme 15 — Swiss Design: grid, flat Helvetica, one signal red
+ * ------------------------------------------------------------------- */
+[data-rc-style="swiss"]{
+  --rc-bg:#f4f3ee;        --rc-bg-d:#111111;
+  --rc-surf:#ffffff;      --rc-surf-d:#1b1b1b;
+  --rc-ink:#0d0d0d;       --rc-ink-d:#f4f3ee;
+  --rc-acc:#e30613;       --rc-acc2:#0d0d0d;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:0px;
+  --rc-border: 2px solid var(--rc-ink);
+  --rc-border-d: 2px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: none;
+  --rc-shadow-in: inset 0 0 0 2px var(--rc-ink);
+  --rc-font-d: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", "Liberation Sans", sans-serif;
+  --rc-font-b: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", "Liberation Sans", sans-serif;
+  --rc-bg-img: repeating-linear-gradient(90deg, color-mix(in srgb, var(--rc-acc) 10%, transparent) 0 1px, transparent 1px calc(100% / 12));
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 16 — Surrealism: dreamlike sky, melting blobs, levitating objects
+ * ------------------------------------------------------------------- */
+[data-rc-style="surrealism"]{
+  --rc-bg:#f2c9a0;        --rc-bg-d:#1b1440;
+  --rc-surf: rgba(255,246,232,.84);  --rc-surf-d: rgba(38,26,80,.8);
+  --rc-ink:#241a4a;       --rc-ink-d:#fdeedd;
+  --rc-acc:#ff7a45;       --rc-acc2:#2a62d6;
+  --rc-onacc:#2a0f06;     --rc-onacc2:#ffffff;
+  --rc-surf-solid:#fff3e2;
+  --rc-radius:36px;
+  --rc-border: 1.5px solid rgba(255,255,255,.75);
+  --rc-border-d: 1.5px solid rgba(255,220,190,.3);
+  --rc-blur: blur(6px) saturate(120%);
+  --rc-gloss: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%);
+  --rc-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 46px 28px -30px rgba(36,26,74,.6), 0 16px 18px -14px rgba(36,26,74,.3);
+  --rc-shadow-in: inset 0 6px 14px rgba(36,26,74,.35);
+  --rc-font-d: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --rc-font-b: system-ui, -apple-system, sans-serif;
+  --rc-tilt-light: .6;
+  --rc-bg-img: radial-gradient(ellipse 170px 46px at 18% 15%, rgba(255,255,255,.9), transparent 70%), radial-gradient(ellipse 240px 56px at 78% 26%, rgba(255,255,255,.8), transparent 70%), radial-gradient(ellipse 150px 40px at 52% 7%, rgba(255,255,255,.75), transparent 70%), linear-gradient(180deg, #7fb5ff 0%, #ffd9b8 52%, #f2c9a0 52.4%, #c98a5a 100%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 17 — Neo-Brutalism: playful slabs, ink borders, rounded hard shadow
+ * ------------------------------------------------------------------- */
+[data-rc-style="neo-brutalism"]{
+  --rc-bg:#fff4d6;        --rc-bg-d:#16131f;
+  --rc-surf:#ffffff;      --rc-surf-d:#241f33;
+  --rc-ink:#111111;       --rc-ink-d:#fff4d6;
+  --rc-acc:#ffd23f;       --rc-acc2:#8b7bff;
+  --rc-onacc:#111111;     --rc-onacc2:#111111;
+  --rc-radius:14px;
+  --rc-border: 3px solid var(--rc-ink);
+  --rc-border-d: 3px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 5px 5px 0 var(--rc-ink);
+  --rc-shadow-in: inset 3px 3px 0 color-mix(in srgb, var(--rc-ink) 30%, transparent);
+  --rc-font-d: "Space Grotesk", "DM Sans", system-ui, -apple-system, sans-serif;
+  --rc-font-b: "Space Grotesk", "DM Sans", system-ui, -apple-system, sans-serif;
+  --rc-bg-img: radial-gradient(color-mix(in srgb, var(--rc-ink) 16%, transparent) 1.2px, transparent 1.5px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 18 — Neo-Classic: marble, gold double frame, serif small caps
+ * ------------------------------------------------------------------- */
+[data-rc-style="neo-classic"]{
+  --rc-bg:#f1ece1;        --rc-bg-d:#1b1a18;
+  --rc-surf:#faf7f0;      --rc-surf-d:#26241f;
+  --rc-ink:#2a2724;       --rc-ink-d:#efe8d6;
+  --rc-acc:#b08a32;       --rc-acc2:#4f6479;
+  --rc-onacc:#1a1407;     --rc-onacc2:#ffffff;
+  --rc-radius:2px;
+  --rc-border: 1px solid color-mix(in srgb, var(--rc-acc) 70%, transparent);
+  --rc-border-d: 1px solid color-mix(in srgb, var(--rc-acc) 60%, transparent);
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0) 40%);
+  --rc-shadow: inset 0 0 0 5px var(--rc-surf), inset 0 0 0 6px color-mix(in srgb, var(--rc-acc) 75%, transparent), 0 22px 30px -20px rgba(50,40,20,.45);
+  --rc-shadow-in: inset 0 3px 8px rgba(50,40,20,.35);
+  --rc-font-d: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --rc-font-b: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --rc-bg-img: linear-gradient(115deg, transparent 40%, color-mix(in srgb, var(--rc-ink) 7%, transparent) 41%, transparent 42.5%), linear-gradient(62deg, transparent 55%, color-mix(in srgb, var(--rc-ink) 6%, transparent) 56%, transparent 57.5%), linear-gradient(160deg, transparent 20%, color-mix(in srgb, var(--rc-ink) 5%, transparent) 21%, transparent 22%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 19 — Scrapbook: kraft paper, washi tape, tilted scraps, page curl
+ * ------------------------------------------------------------------- */
+[data-rc-style="scrapbook"]{
+  --rc-bg:#e4d3b3;        --rc-bg-d:#2a231a;
+  --rc-surf:#fbf4e2;      --rc-surf-d:#3b3226;
+  --rc-ink:#3a2d1f;       --rc-ink-d:#f1e6d0;
+  --rc-acc:#e4572e;       --rc-acc2:#1f6f94;
+  --rc-onacc:#1f0d06;     --rc-onacc2:#ffffff;
+  --rc-radius:3px;
+  --rc-border: 1px solid rgba(60,40,10,.16);
+  --rc-border-d: 1px solid rgba(255,235,200,.14);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 0 1px 1px rgba(40,25,5,.25), 0 10px 16px -8px rgba(40,25,5,.45);
+  --rc-shadow-in: inset 0 2px 5px rgba(40,25,5,.3);
+  --rc-font-d: "Caveat", "Patrick Hand", "Segoe Print", "Bradley Hand", cursive;
+  --rc-font-b: "Trebuchet MS", system-ui, sans-serif;
+  --rc-bg-img: radial-gradient(color-mix(in srgb, var(--rc-ink) 18%, transparent) 1px, transparent 1.3px), var(--rc-noise);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 20 — Conceptual SketchUp: pencil linework, model grid, axis colors
+ * ------------------------------------------------------------------- */
+[data-rc-style="sketchup"]{
+  --rc-bg:#f6f4ee;        --rc-bg-d:#0f2236;
+  --rc-surf:#ffffff;      --rc-surf-d:#13304f;
+  --rc-ink:#23262b;       --rc-ink-d:#dcebff;
+  --rc-acc:#2f6bff;       --rc-acc2:#d9322e;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:3px;
+  --rc-border: 1.5px solid var(--rc-ink);
+  --rc-border-d: 1.5px solid rgba(160,205,255,.75);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 3px 3px 0 color-mix(in srgb, var(--rc-ink) 14%, transparent);
+  --rc-shadow-in: inset 2px 2px 0 color-mix(in srgb, var(--rc-ink) 25%, transparent);
+  --rc-font-d: "Architects Daughter", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
+  --rc-font-b: system-ui, -apple-system, sans-serif;
+  --rc-bg-img: linear-gradient(color-mix(in srgb, var(--rc-ink) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--rc-ink) 7%, transparent) 1px, transparent 1px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 21 — Luxury Typography: ivory/black, gold hairlines, foil sheen
+ * ------------------------------------------------------------------- */
+[data-rc-style="luxury"]{
+  --rc-bg:#f6f1e7;        --rc-bg-d:#0b0a08;
+  --rc-surf:#fbf8f1;      --rc-surf-d:#14120e;
+  --rc-ink:#14110c;       --rc-ink-d:#efe6d2;
+  --rc-acc:#b8923e;       --rc-acc2:#14110c;
+  --rc-onacc:#14110c;     --rc-onacc2:#f6f1e7;
+  --rc-radius:0px;
+  --rc-border: 1px solid rgba(168,135,58,.75);
+  --rc-border-d: 1px solid rgba(212,176,98,.55);
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,246,214,.65) 48%, rgba(255,255,255,0) 58%);
+  --rc-shadow: 0 30px 50px -38px rgba(20,17,12,.6);
+  --rc-shadow-in: inset 0 0 0 1px rgba(168,135,58,.8);
+  --rc-font-d: "Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", "Times New Roman", serif;
+  --rc-font-b: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --rc-tilt-light: .7;
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 22 — Editorial Design: magazine paper, heavy rules, serif heads
+ * ------------------------------------------------------------------- */
+[data-rc-style="editorial"]{
+  --rc-bg:#faf8f3;        --rc-bg-d:#121212;
+  --rc-surf:#ffffff;      --rc-surf-d:#1b1b1b;
+  --rc-ink:#111111;       --rc-ink-d:#f2eee5;
+  --rc-acc:#d62d20;       --rc-acc2:#ffe14d;
+  --rc-onacc:#ffffff;     --rc-onacc2:#111111;
+  --rc-radius:0px;
+  --rc-border: 1px solid var(--rc-ink);
+  --rc-border-d: 1px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: none;
+  --rc-shadow-in: inset 0 0 0 1px var(--rc-ink);
+  --rc-font-d: "Playfair Display", "Didot", "Iowan Old Style", Georgia, serif;
+  --rc-font-b: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rc-bg-img: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), color-mix(in srgb, var(--rc-ink) 9%, transparent) calc(25% - 1px) 25%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 23 — Y2K Aesthetic: bubblegum gel, chrome, holographic shimmer
+ * ------------------------------------------------------------------- */
+[data-rc-style="y2k"]{
+  --rc-bg:#e9f4ff;        --rc-bg-d:#140a33;
+  --rc-surf: rgba(255,255,255,.58);  --rc-surf-d: rgba(255,255,255,.1);
+  --rc-ink:#1b1f4b;       --rc-ink-d:#f2e9ff;
+  --rc-acc:#ff5ec8;       --rc-acc2:#36d6ff;
+  --rc-onacc:#2a0838;     --rc-onacc2:#06263a;
+  --rc-surf-solid:#f1f8ff;
+  --rc-radius:999px;
+  --rc-radius-lg:30px;
+  --rc-border: 1.5px solid rgba(255,255,255,.95);
+  --rc-border-d: 1.5px solid rgba(255,255,255,.35);
+  --rc-blur: blur(10px) saturate(160%);
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.45) 46%, rgba(255,255,255,0) 50%);
+  --rc-shadow: inset 0 -8px 14px rgba(150,90,230,.28), inset 0 2px 0 rgba(255,255,255,.9), 0 10px 22px -8px rgba(255,94,200,.55);
+  --rc-shadow-in: inset 0 5px 12px rgba(80,20,140,.4);
+  --rc-font-d: "Orbitron", "Eurostile", "Trebuchet MS", Verdana, sans-serif;
+  --rc-font-b: "Trebuchet MS", Verdana, sans-serif;
+  --rc-tilt-light: 1;
+  --rc-bg-img: radial-gradient(circle at 15% 20%, rgba(54,214,255,.4), transparent 40%), radial-gradient(circle at 85% 75%, rgba(255,94,200,.34), transparent 42%), linear-gradient(160deg, #cfeaff 0%, #f1d9ff 45%, #ffd6ef 100%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 24 — Ethereal: pearl pastels, halo glow, floating glass
+ * ------------------------------------------------------------------- */
+[data-rc-style="ethereal"]{
+  --rc-bg:#f7f3ff;        --rc-bg-d:#0f0e24;
+  --rc-surf: rgba(255,255,255,.55);  --rc-surf-d: rgba(255,255,255,.07);
+  --rc-ink:#3a3860;       --rc-ink-d:#ece8ff;
+  --rc-acc:#a78bfa;       --rc-acc2:#f4a6c9;
+  --rc-onacc:#1b1747;     --rc-onacc2:#3b0f26;
+  --rc-surf-solid:#f4f0ff;
+  --rc-radius:28px;
+  --rc-border: 1px solid rgba(255,255,255,.85);
+  --rc-border-d: 1px solid rgba(220,210,255,.22);
+  --rc-blur: blur(22px) saturate(140%);
+  --rc-gloss: radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%);
+  --rc-shadow: 0 0 44px -8px rgba(167,139,250,.5), inset 0 1px 0 rgba(255,255,255,.95);
+  --rc-shadow-in: inset 0 3px 10px rgba(110,90,200,.3);
+  --rc-font-d: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --rc-font-b: system-ui, -apple-system, sans-serif;
+  --rc-tilt-light: 1;
+  --rc-bg-img: radial-gradient(40% 35% at 18% 12%, rgba(253,214,238,.95), transparent 70%), radial-gradient(38% 38% at 86% 18%, rgba(208,232,255,.95), transparent 70%), radial-gradient(50% 40% at 50% 100%, rgba(226,214,255,.95), transparent 70%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 25 — Bohemian: sand, terracotta, stitched edges, woven diamonds
+ * ------------------------------------------------------------------- */
+[data-rc-style="bohemian"]{
+  --rc-bg:#f2e4cb;        --rc-bg-d:#2a1b14;
+  --rc-surf:#fbf1de;      --rc-surf-d:#3b2a20;
+  --rc-ink:#3d2a1e;       --rc-ink-d:#f4e6cf;
+  --rc-acc:#c8553d;       --rc-acc2:#1f7a6f;
+  --rc-onacc:#fff6ea;     --rc-onacc2:#ffffff;
+  --rc-radius:16px;
+  --rc-border: 2px dashed color-mix(in srgb, var(--rc-ink) 42%, transparent);
+  --rc-border-d: 2px dashed color-mix(in srgb, var(--rc-ink-d) 38%, transparent);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 0 14px 22px -14px rgba(120,60,30,.55);
+  --rc-shadow-in: inset 0 3px 8px rgba(61,42,30,.3);
+  --rc-font-d: "Amatic SC", "Playfair Display", "Palatino Linotype", Georgia, serif;
+  --rc-font-b: "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  --rc-bg-img: repeating-linear-gradient(45deg, color-mix(in srgb, var(--rc-acc) 8%, transparent) 0 10px, transparent 10px 20px), repeating-linear-gradient(-45deg, color-mix(in srgb, var(--rc-acc2) 8%, transparent) 0 10px, transparent 10px 20px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 26 — Anthropomorphic: living, breathing UI with faces and skin tones
+ * ------------------------------------------------------------------- */
+[data-rc-style="anthropomorphic"]{
+  --rc-bg:#fbe6d6;        --rc-bg-d:#2a1b19;
+  --rc-surf:#fff2e8;      --rc-surf-d:#3b2724;
+  --rc-ink:#4a2c2a;       --rc-ink-d:#ffe8da;
+  --rc-acc:#ff8a65;       --rc-acc2:#8fc1a9;
+  --rc-onacc:#3a160c;     --rc-onacc2:#13301f;
+  --rc-radius:34px;
+  --rc-border: none;
+  --rc-border-d: none;
+  --rc-blur: none;
+  --rc-gloss: radial-gradient(70% 60% at 30% 12%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%);
+  --rc-shadow: inset 0 -10px 16px rgba(196,98,66,.22), inset 0 8px 12px rgba(255,255,255,.65), 0 14px 22px -10px rgba(150,70,45,.5);
+  --rc-shadow-in: inset 0 8px 14px rgba(150,70,45,.35), inset 0 -4px 8px rgba(255,255,255,.5);
+  --rc-font-d: ui-rounded, "Nunito", "Quicksand", "Segoe UI", system-ui, sans-serif;
+  --rc-font-b: ui-rounded, "Nunito", "Quicksand", system-ui, sans-serif;
+  --rc-bg-img: radial-gradient(circle at 82% 8%, rgba(255,160,130,.3), transparent 45%), radial-gradient(circle at 8% 92%, rgba(143,193,169,.34), transparent 45%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 27 — Victorian: parchment, burgundy & emerald, double gold frames
+ * ------------------------------------------------------------------- */
+[data-rc-style="victorian"]{
+  --rc-bg:#ecdfc7;        --rc-bg-d:#1d1013;
+  --rc-surf:#f6ecd6;      --rc-surf-d:#2b181c;
+  --rc-ink:#2b1a14;       --rc-ink-d:#efdfbe;
+  --rc-acc:#7a1f2b;       --rc-acc2:#1f5a46;
+  --rc-onacc:#f8ecd0;     --rc-onacc2:#f8ecd0;
+  --rc-radius:6px;
+  --rc-border: 3px double #8a6a2f;
+  --rc-border-d: 3px double #b8914a;
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(180deg, rgba(255,245,215,.5), rgba(255,245,215,0) 45%);
+  --rc-shadow: inset 0 0 0 4px var(--rc-surf), inset 0 0 0 5px rgba(138,106,47,.55), 0 14px 22px -12px rgba(40,15,10,.55);
+  --rc-shadow-in: inset 0 3px 8px rgba(40,15,10,.45);
+  --rc-font-d: "IM Fell English", "Playfair Display", "Baskerville", "Palatino Linotype", Georgia, serif;
+  --rc-font-b: "Baskerville", "Palatino Linotype", Georgia, serif;
+  --rc-bg-img: radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--rc-acc) 9%, transparent) 0 6px, transparent 7px), radial-gradient(circle at 75% 75%, color-mix(in srgb, var(--rc-acc2) 9%, transparent) 0 6px, transparent 7px), var(--rc-noise);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 28 — Cybercore: terminal-green HUD, scanlines, corner brackets (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="cybercore"]{
+  color-scheme: dark;
+  --rc-bg:#02090b;        --rc-bg-d:#02090b;
+  --rc-surf:#08171a;      --rc-surf-d:#08171a;
+  --rc-ink:#cffff0;       --rc-ink-d:#cffff0;
+  --rc-acc:#39ff88;       --rc-acc2:#19f0ff;
+  --rc-onacc:#012012;     --rc-onacc2:#00232b;
+  --rc-radius:2px;
+  --rc-border: 1px solid rgba(57,255,136,.55);
+  --rc-border-d: 1px solid rgba(57,255,136,.55);
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(135deg, rgba(57,255,136,.1), rgba(25,240,255,.05) 55%, rgba(0,0,0,0));
+  --rc-shadow: 0 0 0 1px rgba(57,255,136,.12), 0 0 22px -6px rgba(57,255,136,.5);
+  --rc-shadow-in: inset 0 0 16px rgba(25,240,255,.5);
+  --rc-font-d: "JetBrains Mono", "Share Tech Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rc-font-b: "JetBrains Mono", "Share Tech Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rc-bg-img: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px), radial-gradient(rgba(57,255,136,.16) 1px, transparent 1.4px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 29 — Synthwave: sunset sky, neon grid floor, chrome type (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="synthwave"]{
+  color-scheme: dark;
+  --rc-bg:#12062b;        --rc-bg-d:#12062b;
+  --rc-surf: rgba(44,12,92,.64);  --rc-surf-d: rgba(44,12,92,.64);
+  --rc-ink:#ffe9ff;       --rc-ink-d:#ffe9ff;
+  --rc-acc:#ff3ea5;       --rc-acc2:#00e5ff;
+  --rc-onacc:#1a0536;     --rc-onacc2:#06222b;
+  --rc-surf-solid:#2a0f55;
+  --rc-radius:10px;
+  --rc-border: 1px solid rgba(255,62,165,.75);
+  --rc-border-d: 1px solid rgba(255,62,165,.75);
+  --rc-blur: blur(8px) saturate(140%);
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 55%);
+  --rc-shadow: 0 0 0 1px rgba(255,62,165,.25), 0 0 26px -4px rgba(255,62,165,.6), inset 0 1px 0 rgba(255,255,255,.2);
+  --rc-shadow-in: inset 0 0 18px rgba(0,229,255,.55);
+  --rc-font-d: "Orbitron", "Audiowide", "Michroma", ui-sans-serif, system-ui, sans-serif;
+  --rc-font-b: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rc-bg-img: radial-gradient(circle at 50% 56%, #ffe066 0 9%, #ff9a52 9.4% 15%, rgba(255,62,165,0) 15.6%), linear-gradient(180deg, #12062b 0%, #2b0a5e 42%, #7a1a86 58%, #ff3ea5 70%, #1a0836 70.2%, #12062b 100%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 30 — Graffiti: concrete wall, die-cut stickers, marker type, spray drips
+ * ------------------------------------------------------------------- */
+[data-rc-style="graffiti"]{
+  --rc-bg:#cfcbc2;        --rc-bg-d:#1e1e22;
+  --rc-surf:#fbfaf6;      --rc-surf-d:#2c2c33;
+  --rc-ink:#15151a;       --rc-ink-d:#f4f2ec;
+  --rc-acc:#ff2e63;       --rc-acc2:#08d9c4;
+  --rc-onacc:#15151a;     --rc-onacc2:#0b1514;
+  --rc-radius:6px;
+  --rc-border: 5px solid #ffffff;
+  --rc-border-d: 5px solid #f4f2ec;
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 0 0 0 2px #15151a, 4px 6px 0 2px rgba(0,0,0,.55);
+  --rc-shadow-in: inset 3px 4px 0 rgba(0,0,0,.35);
+  --rc-font-d: "Permanent Marker", "Marker Felt", "Segoe Print", Impact, fantasy;
+  --rc-font-b: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rc-bg-img: radial-gradient(circle at 12% 22%, rgba(255,46,99,.2) 0 46px, transparent 48px), radial-gradient(circle at 86% 70%, rgba(8,217,196,.2) 0 56px, transparent 58px), radial-gradient(circle at 60% 12%, rgba(255,230,0,.16) 0 36px, transparent 38px), var(--rc-noise);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 31 — Gothic: stone and ink, crimson tracery, blackletter, rose window
+ * ------------------------------------------------------------------- */
+[data-rc-style="gothic"]{
+  --rc-bg:#d8d1c6;        --rc-bg-d:#0b0a0c;
+  --rc-surf:#e8e2d8;      --rc-surf-d:#16121a;
+  --rc-ink:#1a1517;       --rc-ink-d:#e9e2da;
+  --rc-acc:#8f0f1c;       --rc-acc2:#4d5160;
+  --rc-onacc:#fbe9e9;     --rc-onacc2:#ffffff;
+  --rc-radius:2px;
+  --rc-border: 1px solid rgba(26,21,23,.55);
+  --rc-border-d: 1px solid rgba(190,170,170,.28);
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 40%);
+  --rc-shadow: inset 0 0 0 3px var(--rc-surf), inset 0 0 0 4px rgba(143,15,28,.75), 0 18px 28px -16px rgba(0,0,0,.65);
+  --rc-shadow-in: inset 0 4px 10px rgba(0,0,0,.6);
+  --rc-font-d: "UnifrakturCook", "Pirata One", "Old English Text MT", "Blackletter", Georgia, serif;
+  --rc-font-b: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --rc-bg-img: radial-gradient(120% 90% at 50% 0%, transparent 50%, rgba(0,0,0,.28)), var(--rc-noise);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 32 — Mixed Media: collage, halftone, riso misregistration, tape
+ * ------------------------------------------------------------------- */
+[data-rc-style="mixed-media"]{
+  --rc-bg:#efe7d4;        --rc-bg-d:#1c1b22;
+  --rc-surf:#fffaf0;      --rc-surf-d:#2a2933;
+  --rc-ink:#17151a;       --rc-ink-d:#f3ecdc;
+  --rc-acc:#ff5a36;       --rc-acc2:#2b6fe6;
+  --rc-onacc:#17151a;     --rc-onacc2:#ffffff;
+  --rc-radius:4px;
+  --rc-border: 2px solid var(--rc-ink);
+  --rc-border-d: 2px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 6px 6px 0 var(--rc-acc2);
+  --rc-shadow-in: inset 4px 4px 0 color-mix(in srgb, var(--rc-ink) 25%, transparent);
+  --rc-font-d: "Rubik Mono One", "Archivo Black", "Arial Black", Impact, sans-serif;
+  --rc-font-b: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --rc-bg-img: radial-gradient(color-mix(in srgb, var(--rc-ink) 20%, transparent) 1.2px, transparent 1.5px), var(--rc-noise);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 33 — Wabi-Sabi: linen, clay, moss, hand-thrown asymmetry, kintsugi
+ * ------------------------------------------------------------------- */
+[data-rc-style="wabi-sabi"]{
+  --rc-bg:#e8e1d3;        --rc-bg-d:#26221c;
+  --rc-surf:#f0eadd;      --rc-surf-d:#302a23;
+  --rc-ink:#3b352d;       --rc-ink-d:#e4dccb;
+  --rc-acc:#7b6141;       --rc-acc2:#5c6b58;
+  --rc-onacc:#fbf6ec;     --rc-onacc2:#fbf6ec;
+  --rc-radius:10px;
+  --rc-border: 1px solid color-mix(in srgb, var(--rc-ink) 24%, transparent);
+  --rc-border-d: 1px solid color-mix(in srgb, var(--rc-ink-d) 20%, transparent);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 0 8px 16px -10px rgba(59,53,45,.4), inset 0 1px 0 rgba(255,255,255,.35);
+  --rc-shadow-in: inset 0 2px 7px rgba(59,53,45,.3);
+  --rc-font-d: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Iowan Old Style", Georgia, serif;
+  --rc-font-b: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --rc-ease: cubic-bezier(.25,.7,.3,1);
+  --rc-bg-img: radial-gradient(60% 40% at 20% 15%, color-mix(in srgb, var(--rc-ink) 5%, transparent), transparent 70%), radial-gradient(50% 45% at 85% 80%, color-mix(in srgb, var(--rc-acc) 7%, transparent), transparent 70%), var(--rc-noise);
+}
+/* ---------------------------------------------------------------------
+ * Theme 34 — Art Deco: sunburst gold, ivory & onyx, stepped ziggurat forms
+ * ------------------------------------------------------------------- */
+[data-rc-style="art-deco"]{
+  --rc-bg:#f3ead3;        --rc-bg-d:#0e0c08;
+  --rc-surf:#fbf6e6;      --rc-surf-d:#1c1810;
+  --rc-ink:#1a1408;       --rc-ink-d:#efe4c2;
+  --rc-acc:#c9a227;       --rc-acc2:#1a1408;
+  --rc-onacc:#1a1408;     --rc-onacc2:#efe4c2;
+  --rc-radius:0px;
+  --rc-border: 2px solid color-mix(in srgb, var(--rc-acc) 80%, transparent);
+  --rc-border-d: 2px solid color-mix(in srgb, var(--rc-acc) 60%, transparent);
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 45%);
+  --rc-shadow: inset 0 0 0 4px var(--rc-surf), inset 0 0 0 5px color-mix(in srgb, var(--rc-acc) 85%, transparent), 0 18px 28px -18px rgba(26,20,8,.5);
+  --rc-shadow-in: inset 0 3px 8px rgba(26,20,8,.35);
+  --rc-font-d: "Poiret One", "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --rc-font-b: "Avenir Next", "Futura", "Helvetica Neue", system-ui, sans-serif;
+  --rc-bg-img: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--rc-acc) 14%, transparent) 0 15deg, transparent 15deg 30deg);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 35 — Bauhaus: primary red/blue/yellow, pure geometric forms
+ * ------------------------------------------------------------------- */
+[data-rc-style="bauhaus"]{
+  --rc-bg:#f4f1ea;        --rc-bg-d:#14110d;
+  --rc-surf:#ffffff;      --rc-surf-d:#1f1b16;
+  --rc-ink:#161616;       --rc-ink-d:#f0ece2;
+  --rc-acc:#e63946;       --rc-acc2:#1d3557;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:0px;
+  --rc-border: 3px solid var(--rc-ink);
+  --rc-border-d: 3px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 6px 6px 0 var(--rc-ink);
+  --rc-shadow-in: inset 4px 4px 0 color-mix(in srgb, var(--rc-ink) 22%, transparent);
+  --rc-font-d: "Futura", "Avenir", "Tw Cen MT", "Helvetica Neue", system-ui, sans-serif;
+  --rc-font-b: "Futura", "Avenir", system-ui, sans-serif;
+  --rc-bg-img: radial-gradient(circle at 78% 22%, #f4c430 0 60px, transparent 62px), radial-gradient(circle at 18% 78%, var(--rc-acc) 0 70px, transparent 72px), linear-gradient(135deg, transparent 60%, var(--rc-acc2) 60%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 36 — Memphis: 80s squiggles, pastel+neon, die-cut confetti
+ * ------------------------------------------------------------------- */
+[data-rc-style="memphis"]{
+  --rc-bg:#fff7f0;        --rc-bg-d:#1a1426;
+  --rc-surf:#ffffff;      --rc-surf-d:#26203a;
+  --rc-ink:#1a1a2e;       --rc-ink-d:#fde9d6;
+  --rc-acc:#ff5d8f;       --rc-acc2:#2ec4b6;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:12px;
+  --rc-border: 3px solid var(--rc-ink);
+  --rc-border-d: 3px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 6px 6px 0 var(--rc-acc2);
+  --rc-shadow-in: inset 3px 3px 0 color-mix(in srgb, var(--rc-ink) 20%, transparent);
+  --rc-font-d: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --rc-font-b: "Space Grotesk", system-ui, sans-serif;
+  --rc-bg-img: radial-gradient(var(--rc-acc) 1.5px, transparent 2px), repeating-linear-gradient(45deg, transparent 0 14px, color-mix(in srgb, var(--rc-acc2) 30%, transparent) 14px 16px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 37 — Vaporwave: pastel pink/cyan, greco-roman, glitch RGB (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="vaporwave"]{
+  color-scheme: dark;
+  --rc-bg:#1a1033;        --rc-bg-d:#1a1033;
+  --rc-bg-img: linear-gradient(180deg, #2a1a4a 0%, #6a2a8a 50%, #ffaee0 100%);
+  --rc-surf: rgba(255,255,255,.09); --rc-surf-d: rgba(255,255,255,.09);
+  --rc-ink:#ffe5f7;       --rc-ink-d:#ffe5f7;
+  --rc-acc:#ff71ce;       --rc-acc2:#01cdfe;
+  --rc-onacc:#1a0a2e;     --rc-onacc2:#04222b;
+  --rc-surf-solid:#241438;
+  --rc-radius:6px;
+  --rc-border: 1px solid rgba(255,113,206,.55);
+  --rc-border-d: 1px solid rgba(255,113,206,.55);
+  --rc-blur: blur(10px) saturate(160%);
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%);
+  --rc-shadow: 0 0 0 1px rgba(1,205,254,.3), -6px -6px 22px -6px rgba(255,113,206,.5), 6px 6px 22px -6px rgba(1,205,254,.5);
+  --rc-shadow-in: inset 0 0 18px rgba(255,113,206,.4);
+  --rc-font-d: "Share Tech Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rc-font-b: "Share Tech Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rc-tilt-light: 1;
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 38 — Steampunk: brass & copper, rivets, gear teeth, leather
+ * ------------------------------------------------------------------- */
+[data-rc-style="steampunk"]{
+  --rc-bg:#2a1f14;        --rc-bg-d:#140d07;
+  --rc-surf:#3d2e1c;      --rc-surf-d:#241a0f;
+  --rc-ink:#e8d4a8;       --rc-ink-d:#e8d4a8;
+  --rc-acc:#b08d57;       --rc-acc2:#8b4513;
+  --rc-onacc:#1a1208;     --rc-onacc2:#f4e4bc;
+  --rc-radius:6px;
+  --rc-border: 2px solid color-mix(in srgb, var(--rc-acc) 70%, transparent);
+  --rc-border-d: 2px solid color-mix(in srgb, var(--rc-acc) 55%, transparent);
+  --rc-blur: none;
+  --rc-gloss: linear-gradient(180deg, rgba(255,224,160,.22), rgba(255,224,160,0) 50%);
+  --rc-shadow: inset 0 1px 0 rgba(255,224,160,.4), inset 0 -8px 14px rgba(0,0,0,.5), 0 14px 22px -12px rgba(0,0,0,.7);
+  --rc-shadow-in: inset 0 4px 10px rgba(0,0,0,.6), inset 0 -1px 0 rgba(255,224,160,.25);
+  --rc-font-d: "IM Fell English", "Playfair Display", Georgia, serif;
+  --rc-font-b: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --rc-bg-img: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--rc-acc) 18%, transparent) 0 10deg, transparent 10deg 20deg), radial-gradient(circle at 50% 50%, transparent 58px, color-mix(in srgb, var(--rc-acc) 14%, transparent) 60px, transparent 64px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 39 — Art Nouveau: organic vines, sage & terracotta, flowing Mucha lines
+ * ------------------------------------------------------------------- */
+[data-rc-style="art-nouveau"]{
+  --rc-bg:#f0e6d2;        --rc-bg-d:#1f1a14;
+  --rc-surf:#f8f0dc;      --rc-surf-d:#2a2418;
+  --rc-ink:#3a3026;       --rc-ink-d:#e8dcc0;
+  --rc-acc:#6b8e4e;       --rc-acc2:#c97b4a;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:30px;
+  --rc-border: 2px solid color-mix(in srgb, var(--rc-acc) 60%, transparent);
+  --rc-border-d: 2px solid color-mix(in srgb, var(--rc-acc) 45%, transparent);
+  --rc-blur: none;
+  --rc-gloss: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%);
+  --rc-shadow: inset 0 0 0 3px color-mix(in srgb, var(--rc-acc) 30%, transparent), 0 18px 28px -16px rgba(58,48,38,.45);
+  --rc-shadow-in: inset 0 3px 10px rgba(58,48,38,.3);
+  --rc-font-d: "Cormorant Garamond", "Papyrus", "Palatino Linotype", Georgia, serif;
+  --rc-font-b: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  --rc-bg-img: radial-gradient(ellipse 180px 60px at 10% 10%, color-mix(in srgb, var(--rc-acc) 18%, transparent), transparent 70%), radial-gradient(ellipse 200px 70px at 90% 90%, color-mix(in srgb, var(--rc-acc2) 16%, transparent), transparent 70%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 40 — De Stijl: Mondrian — red/blue/yellow blocks on a black grid
+ * ------------------------------------------------------------------- */
+[data-rc-style="de-stijl"]{
+  --rc-bg:#f5f0e6;        --rc-bg-d:#0f0f0f;
+  --rc-surf:#ffffff;      --rc-surf-d:#1a1a1a;
+  --rc-ink:#0a0a0a;       --rc-ink-d:#f5f0e6;
+  --rc-acc:#e63946;       --rc-acc2:#1d3557;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:0px;
+  --rc-border: 5px solid var(--rc-ink);
+  --rc-border-d: 5px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 6px 6px 0 var(--rc-ink);
+  --rc-shadow-in: inset 4px 4px 0 color-mix(in srgb, var(--rc-ink) 20%, transparent);
+  --rc-font-d: "Helvetica Neue", "Futura", Arial, sans-serif;
+  --rc-font-b: "Helvetica Neue", Arial, sans-serif;
+  --rc-bg-img:
+    linear-gradient(180deg, transparent 32.8%, var(--rc-ink) 32.8% 33.4%, transparent 33.4%),
+    linear-gradient(180deg, transparent 65.8%, var(--rc-ink) 65.8% 66.4%, transparent 66.4%),
+    linear-gradient(90deg,  transparent 32.8%, var(--rc-ink) 32.8% 33.4%, transparent 33.4%),
+    linear-gradient(90deg,  transparent 65.8%, var(--rc-ink) 65.8% 66.4%, transparent 66.4%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 41 — Material: Google Material elevation, ripple, indigo/teal
+ * ------------------------------------------------------------------- */
+[data-rc-style="material"]{
+  --rc-bg:#fafafa;        --rc-bg-d:#121212;
+  --rc-surf:#ffffff;      --rc-surf-d:#1e1e1e;
+  --rc-ink:#212121;       --rc-ink-d:#e0e0e0;
+  --rc-acc:#1976d2;       --rc-acc2:#26a69a;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:8px;
+  --rc-border: none;
+  --rc-border-d: none;
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.24);
+  --rc-shadow-in: inset 0 0 0 1px rgba(0,0,0,.12);
+  --rc-font-d: "Roboto", "Helvetica Neue", system-ui, sans-serif;
+  --rc-font-b: "Roboto", "Helvetica Neue", system-ui, sans-serif;
+  --rc-ease: cubic-bezier(.4,0,.2,1);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 42 — Frutiger Aero: glossy aqua, water bubbles, sunlit nature
+ * ------------------------------------------------------------------- */
+[data-rc-style="frutiger-aero"]{
+  --rc-bg:#c8eef5;        --rc-bg-d:#06222b;
+  --rc-surf: rgba(255,255,255,.55); --rc-surf-d: rgba(255,255,255,.1);
+  --rc-ink:#06324a;       --rc-ink-d:#d8f0f5;
+  --rc-acc:#2bb673;       --rc-acc2:#00a8e8;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-surf-solid:#eaf6fa;
+  --rc-radius:20px;
+  --rc-border: 1px solid rgba(255,255,255,.8);
+  --rc-border-d: 1px solid rgba(255,255,255,.22);
+  --rc-blur: blur(12px) saturate(160%);
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.25) 45%, rgba(255,255,255,0) 50%);
+  --rc-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -8px 14px rgba(0,168,232,.2), 0 12px 24px -10px rgba(6,50,74,.4);
+  --rc-shadow-in: inset 0 4px 12px rgba(6,50,74,.3);
+  --rc-font-d: "Segoe UI", "Frutiger", system-ui, sans-serif;
+  --rc-font-b: "Segoe UI", system-ui, sans-serif;
+  --rc-tilt-light: 1;
+  --rc-bg-img: radial-gradient(circle at 18% 22%, rgba(255,255,255,.6) 0 24px, transparent 26px), radial-gradient(circle at 78% 70%, rgba(255,255,255,.45) 0 34px, transparent 36px), radial-gradient(circle at 45% 85%, rgba(255,255,255,.35) 0 18px, transparent 20px), linear-gradient(180deg, #c8eef5 0%, #b6e6c8 60%, #a8dca8 100%);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 43 — Dark Academia: candlelit library, leather, burgundy & forest (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="dark-academia"]{
+  color-scheme: dark;
+  --rc-bg:#241d14;        --rc-bg-d:#241d14;
+  --rc-surf:#33291c;      --rc-surf-d:#33291c;
+  --rc-ink:#e8d9b8;       --rc-ink-d:#e8d9b8;
+  --rc-acc:#7a4a2a;       --rc-acc2:#3d5a3d;
+  --rc-onacc:#f0e2c2;     --rc-onacc2:#f0e2c2;
+  --rc-radius:4px;
+  --rc-border: 1px solid #5a4628;
+  --rc-border-d: 1px solid #5a4628;
+  --rc-blur: none;
+  --rc-gloss: radial-gradient(80% 60% at 30% 0%, rgba(255,210,140,.16), rgba(255,210,140,0) 60%);
+  --rc-shadow: inset 0 1px 0 rgba(255,210,140,.12), 0 16px 26px -16px rgba(0,0,0,.7);
+  --rc-shadow-in: inset 0 3px 10px rgba(0,0,0,.6);
+  --rc-font-d: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --rc-font-b: "EB Garamond", Georgia, serif;
+  --rc-bg-img: radial-gradient(60% 50% at 70% 12%, rgba(255,190,110,.18), transparent 70%), var(--rc-noise);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 44 — Cottagecore: gingham, wildflower, cream, sage & rose
+ * ------------------------------------------------------------------- */
+[data-rc-style="cottagecore"]{
+  --rc-bg:#f6f0e4;        --rc-bg-d:#2a2418;
+  --rc-surf:#fffdf6;      --rc-surf-d:#352e20;
+  --rc-ink:#4a3d28;       --rc-ink-d:#f0e8d4;
+  --rc-acc:#d98a8a;       --rc-acc2:#8aa86a;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:18px;
+  --rc-border: 2px dashed color-mix(in srgb, var(--rc-acc2) 60%, transparent);
+  --rc-border-d: 2px dashed color-mix(in srgb, var(--rc-acc2) 45%, transparent);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 0 12px 20px -12px rgba(74,61,40,.4);
+  --rc-shadow-in: inset 0 2px 8px rgba(74,61,40,.25);
+  --rc-font-d: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --rc-font-b: "Quicksand", "Avenir Next", system-ui, sans-serif;
+  --rc-bg-img: repeating-linear-gradient(90deg, color-mix(in srgb, var(--rc-acc) 12%, transparent) 0 10px, transparent 10px 20px), repeating-linear-gradient(0deg, color-mix(in srgb, var(--rc-acc) 12%, transparent) 0 10px, transparent 10px 20px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 45 — Kawaii: candy pink, bubble rounded, sparkle, bubbly squish
+ * ------------------------------------------------------------------- */
+[data-rc-style="kawaii"]{
+  --rc-bg:#fff0f6;        --rc-bg-d:#2a1a24;
+  --rc-surf:#fff8fb;      --rc-surf-d:#3a2630;
+  --rc-ink:#5a3850;       --rc-ink-d:#ffe3f0;
+  --rc-acc:#ff9ec7;       --rc-acc2:#b5e8ff;
+  --rc-onacc:#5a1450;     --rc-onacc2:#06304a;
+  --rc-radius:28px;
+  --rc-border: 2px solid #ffb6d5;
+  --rc-border-d: 2px solid rgba(255,182,213,.4);
+  --rc-blur: none;
+  --rc-gloss: radial-gradient(70% 60% at 30% 10%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%);
+  --rc-shadow: inset 0 -8px 14px rgba(255,158,199,.28), inset 0 2px 0 rgba(255,255,255,.9), 0 12px 22px -8px rgba(255,158,199,.5);
+  --rc-shadow-in: inset 0 5px 12px rgba(255,158,199,.4);
+  --rc-font-d: "Quicksand", "Comfortaa", ui-rounded, system-ui, sans-serif;
+  --rc-font-b: "Quicksand", ui-rounded, system-ui, sans-serif;
+  --rc-bg-img: radial-gradient(circle at 20% 20%, var(--rc-acc) 1.5px, transparent 2.5px), radial-gradient(circle at 80% 70%, var(--rc-acc2) 1.5px, transparent 2.5px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 46 — Pop Art: Ben-Day halftone, bold black outlines, comic slabs
+ * ------------------------------------------------------------------- */
+[data-rc-style="pop-art"]{
+  --rc-bg:#ffe517;        --rc-bg-d:#1a0f14;
+  --rc-surf:#ffffff;      --rc-surf-d:#2a1f24;
+  --rc-ink:#0a0a0a;       --rc-ink-d:#ffe517;
+  --rc-acc:#e63946;       --rc-acc2:#1d3557;
+  --rc-onacc:#ffffff;     --rc-onacc2:#ffffff;
+  --rc-radius:8px;
+  --rc-border: 4px solid var(--rc-ink);
+  --rc-border-d: 4px solid var(--rc-ink-d);
+  --rc-blur: none;
+  --rc-gloss: none;
+  --rc-shadow: 6px 6px 0 var(--rc-ink);
+  --rc-shadow-in: inset 4px 4px 0 color-mix(in srgb, var(--rc-ink) 22%, transparent);
+  --rc-font-d: "Bangers", "Anton", "Arial Black", Impact, fantasy;
+  --rc-font-b: "Anton", "Oswald", "Arial Black", system-ui, sans-serif;
+  --rc-bg-img: radial-gradient(color-mix(in srgb, var(--rc-ink) 22%, transparent) 2px, transparent 2.5px);
+}
+
+/* ---------------------------------------------------------------------
+ * Theme 47 — Holographic: iridescent shifting conic, chrome type (always dark)
+ * ------------------------------------------------------------------- */
+[data-rc-style="holographic"]{
+  color-scheme: dark;
+  --rc-bg:#0a0a14;        --rc-bg-d:#0a0a14;
+  --rc-bg-img: conic-gradient(from 0deg at 50% 50%, #b480ff, #80f0d0, #ffd080, #ff80b0, #80c0ff, #b480ff);
+  --rc-surf: rgba(255,255,255,.08); --rc-surf-d: rgba(255,255,255,.08);
+  --rc-ink:#f0eaff;       --rc-ink-d:#f0eaff;
+  --rc-acc:#b480ff;       --rc-acc2:#80f0d0;
+  --rc-onacc:#0a0a14;     --rc-onacc2:#04221a;
+  --rc-surf-solid:#16121f;
+  --rc-radius:16px;
+  --rc-border: 1px solid rgba(180,128,255,.4);
+  --rc-border-d: 1px solid rgba(180,128,255,.4);
+  --rc-blur: blur(12px) saturate(180%);
+  --rc-gloss: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.5) 48%, rgba(255,255,255,0) 58%);
+  --rc-shadow: 0 0 30px -4px rgba(180,128,255,.6), 0 0 60px -10px rgba(128,240,208,.4), inset 0 1px 0 rgba(255,255,255,.4);
+  --rc-shadow-in: inset 0 0 18px rgba(180,128,255,.4);
+  --rc-font-d: "Orbitron", "Audiowide", system-ui, sans-serif;
+  --rc-font-b: "Orbitron", system-ui, sans-serif;
+  --rc-tilt-light: 1;
+}
+
+/* ---- the 14 original styles ---- */
+[data-rc-style="skeuomorphism"]{ --rc-persp:900px;  --rc-tilt-max:8;  --rc-3d-hover:translateZ(10px) rotateX(4deg);
+  --rc-shadow-3d: var(--rc-shadow), 0 26px 28px -18px rgba(0,0,0,.45) }
+[data-rc-style="neumorphism"]{  --rc-persp:1100px; --rc-tilt-max:5;  --rc-3d-hover:translateZ(8px);
+  --rc-shadow-3d: var(--rc-shadow), var(--rc-shadow) }
+[data-rc-style="glassmorphism"]{ --rc-persp:1000px; --rc-tilt-max:8; --rc-3d-hover:translateZ(16px) rotateX(3deg); --rc-tilt-light:1;
+  --rc-shadow-3d: var(--rc-shadow), 0 40px 60px -30px rgba(10,20,40,.45) }
+[data-rc-style="claymorphism"]{ --rc-persp:900px;  --rc-tilt-max:9;  --rc-3d-hover:translateZ(12px) scale(1.03); --rc-3d-active:translateZ(-6px) scale(.95);
+  --rc-shadow-3d: var(--rc-shadow), 0 26px 30px -14px rgba(60,80,70,.35) }
+[data-rc-style="brutalism"]{    --rc-persp:1000px; --rc-tilt-max:0;  --rc-3d-hover:translate3d(-4px,-4px,0); --rc-3d-active:translate3d(6px,6px,0);
+  --rc-shadow-3d: 10px 10px 0 currentColor }
+[data-rc-style="minimalism"]{   --rc-persp:1400px; --rc-tilt-max:4;  --rc-3d-hover:translateZ(4px);
+  --rc-shadow-3d: 0 0 0 1px var(--rc-ink) }
+[data-rc-style="maximalism"]{   --rc-persp:800px;  --rc-tilt-max:14; --rc-3d-hover:translateZ(24px) rotate(-1.5deg);
+  --rc-shadow-3d: 0 0 0 3px rgba(255,47,146,.5), 10px 14px 0 rgba(234,255,61,.8), 0 40px 60px -20px rgba(0,0,0,.7) }
+[data-rc-style="liquid-glass"]{ --rc-persp:1000px; --rc-tilt-max:12; --rc-3d-hover:translateZ(20px) scale(1.04);
+  --rc-shadow-3d: inset 0 1px 0 rgba(255,255,255,.7), 0 36px 70px -24px rgba(0,0,0,.6) }
+[data-rc-style="bento-grid"]{   --rc-persp:1100px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(10px) scale(1.015);
+  --rc-shadow-3d: 0 2px 4px rgba(20,20,20,.06), 0 28px 44px -22px rgba(20,20,20,.38) }
+[data-rc-style="spatial-ui"]{   --rc-persp:1200px; --rc-tilt-max:14; --rc-3d-hover:translateZ(30px);
+  --rc-shadow-3d: inset 0 1px 0 rgba(255,255,255,.95), 0 60px 90px -34px rgba(60,40,20,.4) }
+[data-rc-style="aurora"]{       --rc-persp:1000px; --rc-tilt-max:10; --rc-3d-hover:translateZ(18px);
+  --rc-shadow-3d: inset 0 1px 0 rgba(255,255,255,.25), 0 0 50px -6px rgba(94,242,201,.35), 0 30px 60px -20px rgba(0,0,0,.8) }
+[data-rc-style="retro-pixel"]{  --rc-persp:1000px; --rc-tilt-max:0;  --rc-3d-hover:translate3d(-4px,-4px,0); --rc-3d-active:translate3d(4px,4px,0);
+  --rc-shadow-3d: inset 4px 4px 0 0 rgba(255,255,255,.35), inset -4px -4px 0 0 rgba(0,0,0,.2), 8px 8px 0 0 var(--rc-ink) }
+[data-rc-style="cyberpunk"]{    --rc-persp:900px;  --rc-tilt-max:10; --rc-3d-hover:translateZ(14px) rotateX(4deg);
+  --rc-shadow-3d: 0 0 0 1px rgba(0,240,255,.4), 0 0 40px -2px rgba(0,240,255,.6), 0 0 80px -10px rgba(255,42,109,.35) }
+[data-rc-style="dark-oled"]{    --rc-persp:1200px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(8px);
+  --rc-shadow-3d: 0 0 0 1px rgba(255,255,255,.22), 0 30px 60px -30px rgba(110,168,255,.35) }
+
+/* ---- the 19 styles added in v1.3 ---- */
+[data-rc-style="swiss"]{        --rc-persp:1400px; --rc-tilt-max:4;  --rc-3d-hover:translate3d(6px,-6px,0); --rc-3d-active:translate3d(0,0,0);
+  --rc-shadow-3d: -6px 6px 0 var(--rc-acc) }
+[data-rc-style="surrealism"]{   --rc-persp:900px;  --rc-tilt-max:12; --rc-3d-hover:translateZ(30px) rotateX(6deg);
+  --rc-shadow-3d: inset 0 2px 0 rgba(255,255,255,.6), 0 80px 40px -50px rgba(36,26,74,.55), 0 30px 24px -22px rgba(36,26,74,.35) }
+[data-rc-style="neo-brutalism"]{ --rc-persp:1000px; --rc-tilt-max:0; --rc-3d-hover:translate3d(-4px,-4px,0); --rc-3d-active:translate3d(5px,5px,0);
+  --rc-shadow-3d: 9px 9px 0 var(--rc-ink) }
+[data-rc-style="neo-classic"]{  --rc-persp:1100px; --rc-tilt-max:5;  --rc-3d-hover:translateZ(14px) rotateX(2deg);
+  --rc-shadow-3d: inset 0 0 0 5px var(--rc-surf), inset 0 0 0 6px color-mix(in srgb, var(--rc-acc) 85%, transparent), 0 40px 40px -26px rgba(50,40,20,.55) }
+[data-rc-style="scrapbook"]{    --rc-persp:900px;  --rc-tilt-max:7;  --rc-3d-hover:translateZ(20px);
+  --rc-shadow-3d: 0 2px 2px rgba(40,25,5,.3), 0 26px 30px -10px rgba(40,25,5,.5) }
+[data-rc-style="sketchup"]{     --rc-persp:1200px; --rc-tilt-max:8;  --rc-3d-hover:translateZ(18px) rotateX(10deg) rotateY(-12deg);
+  --rc-shadow-3d:
+    1px 1px 0 color-mix(in srgb, var(--rc-ink) 10%, var(--rc-surf)), 2px 2px 0 color-mix(in srgb, var(--rc-ink) 14%, var(--rc-surf)),
+    3px 3px 0 color-mix(in srgb, var(--rc-ink) 18%, var(--rc-surf)), 4px 4px 0 color-mix(in srgb, var(--rc-ink) 22%, var(--rc-surf)),
+    5px 5px 0 color-mix(in srgb, var(--rc-ink) 26%, var(--rc-surf)), 6px 6px 0 color-mix(in srgb, var(--rc-ink) 30%, var(--rc-surf)),
+    7px 7px 0 color-mix(in srgb, var(--rc-ink) 34%, var(--rc-surf)), 8px 8px 0 color-mix(in srgb, var(--rc-ink) 38%, var(--rc-surf)),
+    14px 18px 20px -6px rgba(0,0,0,.28) }
+[data-rc-style="luxury"]{       --rc-persp:1300px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(12px) rotateX(3deg);
+  --rc-shadow-3d: 0 0 0 1px color-mix(in srgb, var(--rc-acc) 85%, transparent), 0 50px 60px -38px rgba(0,0,0,.65) }
+[data-rc-style="editorial"]{    --rc-persp:1400px; --rc-tilt-max:6;  --rc-3d-hover:rotateY(-8deg) translateZ(8px);
+  --rc-shadow-3d: -14px 14px 22px -14px rgba(0,0,0,.4) }
+[data-rc-style="y2k"]{          --rc-persp:800px;  --rc-tilt-max:14; --rc-3d-hover:translateZ(22px) scale(1.04); --rc-3d-active:translateZ(-4px) scale(.96);
+  --rc-shadow-3d: inset 0 -8px 14px rgba(150,90,230,.3), inset 0 2px 0 rgba(255,255,255,.95), 0 24px 40px -10px rgba(255,94,200,.7), 0 0 30px rgba(54,214,255,.5) }
+[data-rc-style="ethereal"]{     --rc-persp:1100px; --rc-tilt-max:8;  --rc-3d-hover:translateZ(26px);
+  --rc-shadow-3d: 0 0 80px -4px rgba(167,139,250,.7), inset 0 1px 0 rgba(255,255,255,.95) }
+[data-rc-style="bohemian"]{     --rc-persp:1000px; --rc-tilt-max:6;  --rc-3d-hover:rotateX(-4deg) translateZ(10px);
+  --rc-shadow-3d: 0 26px 28px -16px rgba(120,60,30,.65) }
+[data-rc-style="anthropomorphic"]{ --rc-persp:900px; --rc-tilt-max:8; --rc-3d-hover:translateZ(18px) scale(1.04,.97); --rc-3d-active:translateZ(-6px) scale(.97,1.03);
+  --rc-shadow-3d: var(--rc-shadow), 0 26px 30px -14px rgba(150,70,45,.45) }
+[data-rc-style="victorian"]{    --rc-persp:1000px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(12px) rotateX(3deg);
+  --rc-shadow-3d: inset 0 0 0 4px var(--rc-surf), inset 0 0 0 5px rgba(138,106,47,.85), 0 30px 36px -18px rgba(20,5,5,.7) }
+[data-rc-style="cybercore"]{    --rc-persp:800px;  --rc-tilt-max:12; --rc-3d-hover:translateZ(24px) rotateX(6deg); --rc-tilt-light:.6;
+  --rc-shadow-3d: 0 0 0 1px rgba(57,255,136,.35), 0 0 36px -2px rgba(57,255,136,.7), 0 0 90px -10px rgba(25,240,255,.4) }
+[data-rc-style="synthwave"]{    --rc-persp:700px;  --rc-tilt-max:12; --rc-3d-hover:translateZ(24px) rotateX(8deg); --rc-tilt-light:.7;
+  --rc-shadow-3d: -6px -6px 0 rgba(0,229,255,.55), 6px 6px 0 rgba(255,62,165,.7), 0 0 50px -4px rgba(255,62,165,.7) }
+[data-rc-style="graffiti"]{     --rc-persp:900px;  --rc-tilt-max:8;  --rc-3d-hover:translateZ(18px); --rc-3d-active:translate3d(3px,4px,0);
+  --rc-shadow-3d: 0 0 0 2px #15151a, 8px 10px 0 2px rgba(0,0,0,.6) }
+[data-rc-style="gothic"]{       --rc-persp:1000px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(14px) rotateX(3deg);
+  --rc-shadow-3d: inset 0 0 0 3px var(--rc-surf), inset 0 0 0 4px rgba(193,18,31,.85), 0 0 40px -6px rgba(193,18,31,.45), 0 36px 40px -18px rgba(0,0,0,.85) }
+[data-rc-style="mixed-media"]{  --rc-persp:900px;  --rc-tilt-max:8;  --rc-3d-hover:translateZ(18px) rotate(-1deg);
+  --rc-shadow-3d: 5px 5px 0 var(--rc-acc2), 10px 10px 0 var(--rc-acc), 15px 15px 0 var(--rc-ink) }
+[data-rc-style="wabi-sabi"]{    --rc-persp:1400px; --rc-tilt-max:3;  --rc-3d-hover:translateZ(6px) rotateX(1.5deg);
+  --rc-shadow-3d: 0 22px 30px -18px rgba(59,53,45,.5) }
+
+/* ---- the 14 styles added in v1.4 ---- */
+[data-rc-style="art-deco"]{     --rc-persp:1200px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(14px) rotateX(2deg);
+  --rc-shadow-3d: inset 0 0 0 4px var(--rc-surf), inset 0 0 0 5px color-mix(in srgb, var(--rc-acc) 85%, transparent), 0 40px 40px -26px rgba(26,20,8,.55) }
+[data-rc-style="bauhaus"]{      --rc-persp:1000px; --rc-tilt-max:0;  --rc-3d-hover:translate3d(-4px,-4px,0); --rc-3d-active:translate3d(6px,6px,0);
+  --rc-shadow-3d: 10px 10px 0 var(--rc-ink) }
+[data-rc-style="memphis"]{      --rc-persp:900px;  --rc-tilt-max:10; --rc-3d-hover:translateZ(18px) rotate(-2deg); --rc-3d-active:translateZ(-4px) scale(.96);
+  --rc-shadow-3d: 8px 8px 0 var(--rc-acc2), 12px 12px 0 var(--rc-acc) }
+[data-rc-style="vaporwave"]{    --rc-persp:800px;  --rc-tilt-max:12; --rc-3d-hover:translateZ(22px) rotateX(6deg); --rc-tilt-light:1;
+  --rc-shadow-3d: -6px -6px 0 rgba(1,205,254,.55), 6px 6px 0 rgba(255,113,206,.7), 0 0 50px -4px rgba(255,113,206,.7) }
+[data-rc-style="steampunk"]{    --rc-persp:1000px; --rc-tilt-max:7;  --rc-3d-hover:translateZ(16px) rotateX(3deg);
+  --rc-shadow-3d: inset 0 1px 0 rgba(255,224,160,.4), inset 0 -8px 14px rgba(0,0,0,.5), 0 30px 36px -18px rgba(0,0,0,.8) }
+[data-rc-style="art-nouveau"]{  --rc-persp:1100px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(14px) rotateX(2deg);
+  --rc-shadow-3d: inset 0 0 0 3px color-mix(in srgb, var(--rc-acc) 30%, transparent), 0 34px 38px -20px rgba(58,48,38,.5) }
+[data-rc-style="de-stijl"]{     --rc-persp:1000px; --rc-tilt-max:0;  --rc-3d-hover:translate3d(-4px,-4px,0); --rc-3d-active:translate3d(6px,6px,0);
+  --rc-shadow-3d: 10px 10px 0 var(--rc-ink) }
+[data-rc-style="material"]{     --rc-persp:1200px; --rc-tilt-max:5;  --rc-3d-hover:translateZ(10px);
+  --rc-shadow-3d: 0 6px 10px rgba(0,0,0,.16), 0 8px 18px rgba(0,0,0,.22) }
+[data-rc-style="frutiger-aero"]{ --rc-persp:1000px; --rc-tilt-max:10; --rc-3d-hover:translateZ(20px) scale(1.03); --rc-tilt-light:1;
+  --rc-shadow-3d: inset 0 1px 0 rgba(255,255,255,.9), 0 28px 40px -16px rgba(6,50,74,.5) }
+[data-rc-style="dark-academia"]{ --rc-persp:1100px; --rc-tilt-max:5; --rc-3d-hover:translateZ(12px) rotateX(2deg);
+  --rc-shadow-3d: inset 0 1px 0 rgba(255,210,140,.14), 0 30px 40px -20px rgba(0,0,0,.85) }
+[data-rc-style="cottagecore"]{  --rc-persp:1100px; --rc-tilt-max:6;  --rc-3d-hover:translateZ(12px) rotateX(2deg);
+  --rc-shadow-3d: 0 26px 30px -16px rgba(74,61,40,.5) }
+[data-rc-style="kawaii"]{       --rc-persp:900px;  --rc-tilt-max:12; --rc-3d-hover:translateZ(18px) scale(1.05); --rc-3d-active:translateZ(-4px) scale(.95);
+  --rc-shadow-3d: inset 0 -8px 14px rgba(255,158,199,.32), inset 0 2px 0 rgba(255,255,255,.9), 0 24px 36px -10px rgba(255,158,199,.7) }
+[data-rc-style="pop-art"]{      --rc-persp:1000px; --rc-tilt-max:0;  --rc-3d-hover:translate3d(-4px,-4px,0); --rc-3d-active:translate3d(6px,6px,0);
+  --rc-shadow-3d: 10px 10px 0 var(--rc-ink) }
+[data-rc-style="holographic"]{  --rc-persp:900px;  --rc-tilt-max:12; --rc-3d-hover:translateZ(22px) scale(1.04); --rc-tilt-light:1;
+  --rc-shadow-3d: 0 0 40px -4px rgba(180,128,255,.8), 0 0 80px -10px rgba(128,240,208,.5), inset 0 1px 0 rgba(255,255,255,.5) }
 
 /* Dark mode — i token -d vengono rimappati su quelli base, cosi' TUTTI i
    componenti (non solo lo sfondo) seguono OS o data-theme="dark" forzato.
    Ogni tema deve definire bg-d, surf-d, ink-d, border-d. */
+
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]) [data-rc-style], :root:not([data-theme="light"])[data-rc-style]{
     --rc-bg: var(--rc-bg-d);      --rc-surf: var(--rc-surf-d);
@@ -349,6 +1176,10 @@
   :root:not([data-theme="light"]) [data-rc-style="liquid-glass"], :root:not([data-theme="light"])[data-rc-style="liquid-glass"]{
     --rc-surf-solid:#14161f;
   }
+  :root:not([data-theme="light"]) [data-rc-style="frutiger-aero"], :root:not([data-theme="light"])[data-rc-style="frutiger-aero"]{
+    --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,.08) 45%, rgba(255,255,255,0) 50%);
+    --rc-surf-solid:#0c2228;
+  }
 }
   :root[data-theme="dark"] [data-rc-style], :root[data-theme="dark"][data-rc-style]{
   --rc-bg: var(--rc-bg-d);      --rc-surf: var(--rc-surf-d);
@@ -384,6 +1215,10 @@
 }
 :root[data-theme="dark"] [data-rc-style="liquid-glass"], :root[data-theme="dark"][data-rc-style="liquid-glass"]{
   --rc-surf-solid:#14161f;
+}
+:root[data-theme="dark"] [data-rc-style="frutiger-aero"], :root[data-theme="dark"][data-rc-style="frutiger-aero"]{
+  --rc-gloss: linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,.08) 45%, rgba(255,255,255,0) 50%);
+  --rc-surf-solid:#0c2228;
 }
 
 [data-rc-style]{ background: var(--rc-bg); color: var(--rc-ink); }
@@ -572,3 +1407,368 @@ dialog.rc-modal h2{ margin:0; font-family: var(--rc-font-d) }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
   .rc-btn:not(.rc-btn--acc):not(.rc-btn--hi),.rc-card:not(.rc-price),.rc-panel,.rc-nav,dialog.rc-modal{ background-color: var(--rc-surf-solid, var(--rc-surf)) }
 }
+
+.rc-tilt,.rc-3d{
+  --rc-xf: perspective(var(--rc-persp)) rotateX(var(--rc-rx,0deg)) rotateY(var(--rc-ry,0deg)) var(--rc-pose,translateZ(0));
+  transform-style: preserve-3d; transform: var(--rc-xf);
+  transition: transform .25s ease-out, rotate .3s ease-out, box-shadow .3s ease-out }
+  .rc-tilt::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity: var(--rc-tilt-light, 0);
+    background: radial-gradient(circle at var(--rc-mx,50%) var(--rc-my,0%), rgba(255,255,255,.38), transparent 55%); transition: opacity .2s }
+    .rc-3d:is(:hover,:focus-visible){ --rc-pose: var(--rc-3d-hover); box-shadow: var(--rc-shadow-3d) }
+    .rc-btn:is(.rc-tilt,.rc-3d):hover{ transform: var(--rc-xf) }
+    .rc-btn.rc-3d:active{ --rc-pose: var(--rc-3d-active); box-shadow: var(--rc-shadow-in); transform: var(--rc-xf) }
+    :is(.rc-tilt,.rc-3d) > [data-z="1"]{ transform: translateZ(calc(var(--rc-z,12px) * 1)) }
+    :is(.rc-tilt,.rc-3d) > [data-z="2"]{ transform: translateZ(calc(var(--rc-z,12px) * 2)) }
+    :is(.rc-tilt,.rc-3d) > [data-z="3"]{ transform: translateZ(calc(var(--rc-z,12px) * 3)) }
+    :is(.rc-tilt,.rc-3d) > [data-z="4"]{ transform: translateZ(calc(var(--rc-z,12px) * 4)) }
+
+    @keyframes rc-float{ 0%,100%{ translate:0 0 } 50%{ translate:0 -10px } }
+    @keyframes rc-sway{ 0%,100%{ rotate:-1.2deg } 50%{ rotate:1.2deg } }
+    @keyframes rc-breathe{ 0%,100%{ scale:1 } 50%{ scale:1.012 .992 } }
+    @keyframes rc-blink{ 0%,92%,100%{ scale:1 1 } 96%{ scale:1 .1 } }
+    @keyframes rc-holo{ from{ background-position:0 0 } to{ background-position:300% 0 } }
+    @keyframes rc-scan{ from{ background-position:0 -100% } to{ background-position:0 100% } }
+    @keyframes rc-grid-run{ from{ background-position:0 0, 0 0 } to{ background-position:0 64px, 0 64px } }
+
+    /* ---------------------------------------------------------------------
+     * v1.3 — per-style backgrounds (must follow the generic [data-rc-style] rule)
+     * ------------------------------------------------------------------- */
+    [data-rc-style="swiss"],[data-rc-style="editorial"]{ background-repeat:no-repeat }
+    [data-rc-style="neo-brutalism"]{ background-size:18px 18px }
+    [data-rc-style="scrapbook"]{ background-size:14px 14px, 140px 140px }
+    [data-rc-style="sketchup"]{ background-size:24px 24px }
+    [data-rc-style="bohemian"]{ background-size:auto }
+    [data-rc-style="victorian"]{ background-size:44px 44px, 44px 44px, 140px 140px }
+    [data-rc-style="cybercore"]{ background-size:auto, 22px 22px }
+    [data-rc-style="graffiti"]{ background-size:auto, auto, auto, 140px 140px }
+    [data-rc-style="mixed-media"]{ background-size:9px 9px, 140px 140px }
+    [data-rc-style="wabi-sabi"]{ background-size:auto, auto, 140px 140px }
+    [data-rc-style="gothic"]{ background-size:auto, 140px 140px }
+    [data-rc-style="surrealism"],[data-rc-style="y2k"],[data-rc-style="ethereal"],[data-rc-style="synthwave"]{ background-repeat:no-repeat; background-size:100% 100% }
+    :root[data-rc-style="surrealism"],:root[data-rc-style="y2k"],:root[data-rc-style="ethereal"],:root[data-rc-style="synthwave"]{ background-attachment:fixed }
+
+    /* synthwave: the perspective neon floor (page-level only) */
+    :root[data-rc-style="synthwave"]::before{ content:""; position:fixed; z-index:-1; left:-60%; right:-60%; bottom:0; height:30vh; pointer-events:none;
+      background: linear-gradient(rgba(0,229,255,.85) 2px, transparent 2px) 0 0 / 64px 64px, linear-gradient(90deg, rgba(255,62,165,.85) 2px, transparent 2px) 0 0 / 64px 64px;
+      transform: perspective(320px) rotateX(64deg); transform-origin: 50% 100%;
+      -webkit-mask-image: linear-gradient(to top, #000 30%, transparent); mask-image: linear-gradient(to top, #000 30%, transparent);
+      animation: rc-grid-run 1.6s linear infinite }
+
+      /* ---------------------------------------------------------------------
+       * v1.3 — shared families
+       * ------------------------------------------------------------------- */
+      :is([data-rc-style="swiss"],[data-rc-style="editorial"],[data-rc-style="luxury"],[data-rc-style="neo-classic"],[data-rc-style="gothic"],[data-rc-style="cybercore"],[data-rc-style="sketchup"]) :is(.rc-switch,.rc-switch i,.rc-chip,.rc-delta,.rc-progress,.rc-progress i,.rc-skeleton--circle){ border-radius:0 }
+      :is([data-rc-style="swiss"],[data-rc-style="editorial"],[data-rc-style="luxury"],[data-rc-style="neo-classic"],[data-rc-style="gothic"],[data-rc-style="sketchup"],[data-rc-style="neo-brutalism"],[data-rc-style="graffiti"],[data-rc-style="mixed-media"]) .rc-slider{ --rc-sr:0; --rc-sline:2px solid var(--rc-ink) }
+      :is([data-rc-style="swiss"],[data-rc-style="luxury"],[data-rc-style="cybercore"],[data-rc-style="gothic"],[data-rc-style="synthwave"],[data-rc-style="graffiti"],[data-rc-style="mixed-media"]) :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ text-transform:uppercase }
+
+      /* ---------------------------------------------------------------------
+       * Swiss — uppercase tracking, heavy top rule, hard grid
+       * ------------------------------------------------------------------- */
+      [data-rc-style="swiss"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.07em }
+      [data-rc-style="swiss"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-weight:800; letter-spacing:-.025em; font-size:1.35em }
+      [data-rc-style="swiss"] :is(.rc-card,.rc-panel){ border-top-width:8px }
+      [data-rc-style="swiss"] .rc-amount{ letter-spacing:-.04em }
+
+      /* ---------------------------------------------------------------------
+       * Surrealism — melting blob shapes, levitation
+       * ------------------------------------------------------------------- */
+      [data-rc-style="surrealism"] :is(.rc-btn,.rc-card,.rc-panel,.rc-price,.rc-nav,.rc-input){
+        border-radius: 62px 38px 54px 46px / 44px 58px 40px 56px;
+        transition: border-radius 1.1s ease, transform .3s ease-out, box-shadow .3s ease-out, background .2s }
+        [data-rc-style="surrealism"] :is(.rc-btn,.rc-card,.rc-panel,.rc-price,.rc-nav):hover{ border-radius: 44px 66px 42px 60px / 58px 40px 62px 44px }
+        [data-rc-style="surrealism"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-style:italic; font-weight:600; font-size:1.35em }
+        [data-rc-style="surrealism"] .rc-3d{ animation: rc-float 8s ease-in-out infinite }
+
+        /* ---------------------------------------------------------------------
+         * Neo-Brutalism — slabs that press into their own shadow
+         * ------------------------------------------------------------------- */
+        [data-rc-style="neo-brutalism"] .rc-btn--acc,[data-rc-style="neo-brutalism"] .rc-btn--hi{ border-color: var(--rc-ink) }
+        [data-rc-style="neo-brutalism"] .rc-btn:not(.rc-3d):hover{ transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--rc-ink) }
+        [data-rc-style="neo-brutalism"] .rc-btn:not(.rc-3d):active{ transform: translate(5px,5px); box-shadow: 0 0 0 var(--rc-ink) }
+        [data-rc-style="neo-brutalism"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="neo-brutalism"] .rc-amount{ font-weight:800; letter-spacing:-.02em }
+        [data-rc-style="neo-brutalism"] .rc-delta{ border:2px solid var(--rc-ink) }
+
+        /* ---------------------------------------------------------------------
+         * Neo-Classic — small caps, dentil molding, bas-relief
+         * ------------------------------------------------------------------- */
+        [data-rc-style="neo-classic"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-variant:small-caps; letter-spacing:.06em; font-weight:600 }
+        [data-rc-style="neo-classic"] :is(.rc-btn,.rc-seg button,.rc-tabs [role="tab"]){ font-variant:small-caps; letter-spacing:.08em }
+        [data-rc-style="neo-classic"] .rc-card::before{ content:""; position:absolute; left:16px; right:16px; top:11px; height:5px; pointer-events:none;
+          background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--rc-acc) 70%, transparent) 0 6px, transparent 6px 10px) }
+
+          /* ---------------------------------------------------------------------
+           * Scrapbook — tilted scraps, washi tape, folding page corner
+           * ------------------------------------------------------------------- */
+          [data-rc-style="scrapbook"] :is(.rc-card,.rc-panel):nth-of-type(odd){ rotate:-1.1deg }
+          [data-rc-style="scrapbook"] :is(.rc-card,.rc-panel):nth-of-type(even){ rotate:.9deg }
+          [data-rc-style="scrapbook"] :is(.rc-card,.rc-panel).rc-3d:is(:hover,:focus-visible){ rotate:0deg }
+          [data-rc-style="scrapbook"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="scrapbook"] .rc-amount{ font-size:1.5em; font-weight:700 }
+          [data-rc-style="scrapbook"] .rc-card::before{ content:""; position:absolute; top:-12px; left:50%; width:84px; height:24px; translate:-50% 0; rotate:-3deg; pointer-events:none;
+            background: repeating-linear-gradient(45deg, rgba(255,206,86,.8) 0 7px, rgba(255,240,200,.72) 7px 14px); box-shadow: 0 1px 2px rgba(0,0,0,.25) }
+            [data-rc-style="scrapbook"] :is(.rc-card,.rc-panel):not(.rc-tilt)::after{ content:""; position:absolute; right:0; bottom:0; width:26px; height:26px; pointer-events:none;
+              background: linear-gradient(135deg, color-mix(in srgb, var(--rc-surf) 78%, #000) 0%, var(--rc-surf) 49.5%, var(--rc-bg) 50%);
+              border-top-left-radius:10px; box-shadow:-4px -4px 8px -3px rgba(40,25,5,.3); transition: width .25s ease-out, height .25s ease-out }
+              [data-rc-style="scrapbook"] :is(.rc-card,.rc-panel):not(.rc-tilt):hover::after{ width:44px; height:44px }
+
+              /* ---------------------------------------------------------------------
+               * Conceptual SketchUp — ghost pencil lines, hand-drawn corners, axis gizmo
+               * ------------------------------------------------------------------- */
+              [data-rc-style="sketchup"] :is(.rc-card,.rc-panel,.rc-price):not(:focus-visible){ outline:1px solid color-mix(in srgb, var(--rc-ink) 35%, transparent); outline-offset:3px }
+              [data-rc-style="sketchup"] :is(.rc-btn,.rc-card,.rc-panel,.rc-price,.rc-input){ border-radius: 3px 6px 3px 7px / 6px 3px 7px 3px }
+              [data-rc-style="sketchup"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="sketchup"] .rc-amount{ font-size:1.3em }
+              [data-rc-style="sketchup"] .rc-card::before{ content:""; position:absolute; right:12px; top:12px; width:30px; height:30px; pointer-events:none;
+                background:
+                linear-gradient(#2f6bff,#2f6bff) 6px 2px / 2px 22px no-repeat,
+                linear-gradient(#d9322e,#d9322e) 6px 24px / 22px 2px no-repeat,
+                linear-gradient(135deg, transparent 40%, #3aa835 40% 60%, transparent 60%) 0 14px / 14px 14px no-repeat }
+
+                /* ---------------------------------------------------------------------
+                 * Luxury — gold foil, spaced capitals, sweeping sheen
+                 * ------------------------------------------------------------------- */
+                [data-rc-style="luxury"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary,.rc-nav a){ letter-spacing:.22em; font-weight:500; font-size:12px }
+                [data-rc-style="luxury"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="luxury"] .rc-amount{ font-weight:400; letter-spacing:.03em }
+                [data-rc-style="luxury"] .rc-btn::before{ background-size:260% 100%; background-position:120% 0; transition: background-position .9s ease }
+                [data-rc-style="luxury"] .rc-btn:hover::before{ background-position:-30% 0 }
+                [data-rc-style="luxury"] .rc-btn--acc,[data-rc-style="luxury"] .rc-price{ background-image: linear-gradient(135deg,#a8822c 0%,#ecd48c 32%,#bf9a3c 52%,#f4e2a0 74%,#a8822c 100%) }
+                [data-rc-style="luxury"] .rc-btn--acc{ border-color:transparent }
+
+                /* ---------------------------------------------------------------------
+                 * Editorial — column rules, page-spine fold
+                 * ------------------------------------------------------------------- */
+                [data-rc-style="editorial"] :is(.rc-card,.rc-panel){ border-top:5px solid var(--rc-ink) }
+                [data-rc-style="editorial"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-size:1.5em; line-height:1.1; letter-spacing:-.01em }
+                [data-rc-style="editorial"] :is(.rc-btn,.rc-chip,.rc-seg button){ text-transform:uppercase; letter-spacing:.08em; font-size:13px }
+                [data-rc-style="editorial"] .rc-3d{ transform-origin:0 50% }
+                [data-rc-style="editorial"] .rc-card.rc-3d::before{ content:""; position:absolute; inset:0 auto 0 0; width:22px; pointer-events:none;
+                  background: linear-gradient(90deg, rgba(0,0,0,.16), rgba(0,0,0,0)) }
+
+                  /* ---------------------------------------------------------------------
+                   * Y2K — gel bubbles, holographic buttons, liquid-chrome numbers
+                   * ------------------------------------------------------------------- */
+                  [data-rc-style="y2k"] .rc-btn--acc{ background: linear-gradient(120deg, var(--rc-acc), color-mix(in srgb, var(--rc-acc) 45%, var(--rc-acc2)), var(--rc-acc2) 60%, var(--rc-acc)); background-size:300% 100%; animation: rc-holo 7s linear infinite }
+                  [data-rc-style="y2k"] .rc-amount{ background: linear-gradient(180deg,#fff 0%,#9fb3d9 45%,#3b4a7a 50%,#c9d6f2 58%,#fff 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)) }
+                  [data-rc-style="y2k"] .rc-price .rc-amount{ filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) }
+                  [data-rc-style="y2k"] :is(.rc-card,.rc-panel,.rc-price) h3{ letter-spacing:.04em }
+
+                  /* ---------------------------------------------------------------------
+                   * Ethereal — light type, halo glow, slow levitation
+                   * ------------------------------------------------------------------- */
+                  [data-rc-style="ethereal"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-weight:500; font-style:italic; font-size:1.35em }
+                  [data-rc-style="ethereal"] .rc-btn{ font-weight:600 }
+                  [data-rc-style="ethereal"] .rc-3d{ animation: rc-float 7s ease-in-out infinite }
+                  [data-rc-style="ethereal"] .rc-btn--acc{ box-shadow: 0 0 28px -4px color-mix(in srgb, var(--rc-acc) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.7) }
+
+                  /* ---------------------------------------------------------------------
+                   * Bohemian — stitched edges, arch pricing card, swinging tapestry
+                   * ------------------------------------------------------------------- */
+                  [data-rc-style="bohemian"] .rc-price{ border-top-left-radius:120px; border-top-right-radius:120px; padding-top:48px }
+                  [data-rc-style="bohemian"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="bohemian"] .rc-amount{ font-style:italic; font-size:1.4em }
+                  [data-rc-style="bohemian"] .rc-3d{ transform-origin:50% 0; animation: rc-sway 6s ease-in-out infinite }
+
+                  /* ---------------------------------------------------------------------
+                   * Anthropomorphic — buttons with eyes, a face on the switch, breathing cards
+                   * ------------------------------------------------------------------- */
+                  [data-rc-style="anthropomorphic"] .rc-btn{ --rc-look:0px }
+                  [data-rc-style="anthropomorphic"] .rc-btn:hover{ --rc-look:2px }
+                  [data-rc-style="anthropomorphic"] .rc-btn::after{ content:""; flex:none; width:22px; height:12px; pointer-events:none;
+                    background:
+                    radial-gradient(circle at calc(5px + var(--rc-look)) 6px, #1e1210 0 2.2px, transparent 2.6px),
+                    radial-gradient(circle at calc(17px + var(--rc-look)) 6px, #1e1210 0 2.2px, transparent 2.6px),
+                    radial-gradient(circle at 5px 6px, #fff 0 5.2px, transparent 5.6px),
+                    radial-gradient(circle at 17px 6px, #fff 0 5.2px, transparent 5.6px);
+                    animation: rc-blink 5s infinite }
+                    [data-rc-style="anthropomorphic"] .rc-switch i,[data-rc-style="anthropomorphic"] .rc-switch[aria-checked="true"] i{
+                      background:
+                      radial-gradient(circle at 20% 72%, rgba(255,110,110,.55) 0 3px, transparent 4px),
+                      radial-gradient(circle at 80% 72%, rgba(255,110,110,.55) 0 3px, transparent 4px),
+                      radial-gradient(circle at 33% 42%, #1e1210 0 2px, transparent 2.5px),
+                      radial-gradient(circle at 67% 42%, #1e1210 0 2px, transparent 2.5px),
+                      #fff3ea }
+                      [data-rc-style="anthropomorphic"] .rc-3d{ animation: rc-breathe 5s ease-in-out infinite }
+
+                      /* ---------------------------------------------------------------------
+                       * Victorian — small caps, ornamental fleuron, framed cabinet depth
+                       * ------------------------------------------------------------------- */
+                      [data-rc-style="victorian"] :is(.rc-btn,.rc-seg button,.rc-tabs [role="tab"],.rc-chip){ font-variant:small-caps; letter-spacing:.06em }
+                      [data-rc-style="victorian"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-variant:small-caps; letter-spacing:.05em; font-size:1.3em }
+                      [data-rc-style="victorian"] .rc-card::before{ content:"\2766"; position:absolute; top:8px; right:14px; font-size:18px; line-height:1; pointer-events:none;
+                        color: color-mix(in srgb, var(--rc-ink) 55%, transparent) }
+
+                        /* ---------------------------------------------------------------------
+                         * Cybercore — HUD brackets, hologram scan, chromatic split
+                         * ------------------------------------------------------------------- */
+                        [data-rc-style="cybercore"] :is(.rc-btn,.rc-seg button,.rc-chip,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.1em; font-size:14px }
+                        [data-rc-style="cybercore"] :is(.rc-card,.rc-panel,.rc-price){ overflow:visible }
+                        [data-rc-style="cybercore"] :is(.rc-card,.rc-panel)::before{ content:""; position:absolute; inset:-5px; pointer-events:none;
+                          background:
+                          linear-gradient(var(--rc-acc),var(--rc-acc)) 0 0 / 16px 2px no-repeat, linear-gradient(var(--rc-acc),var(--rc-acc)) 0 0 / 2px 16px no-repeat,
+                          linear-gradient(var(--rc-acc),var(--rc-acc)) 100% 0 / 16px 2px no-repeat, linear-gradient(var(--rc-acc),var(--rc-acc)) 100% 0 / 2px 16px no-repeat,
+                          linear-gradient(var(--rc-acc),var(--rc-acc)) 0 100% / 16px 2px no-repeat, linear-gradient(var(--rc-acc),var(--rc-acc)) 0 100% / 2px 16px no-repeat,
+                          linear-gradient(var(--rc-acc),var(--rc-acc)) 100% 100% / 16px 2px no-repeat, linear-gradient(var(--rc-acc),var(--rc-acc)) 100% 100% / 2px 16px no-repeat }
+                          [data-rc-style="cybercore"] :is(.rc-card,.rc-panel).rc-3d::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+                            background: linear-gradient(180deg, transparent 0 44%, rgba(57,255,136,.2) 50%, transparent 56% 100%) 0 -100% / 100% 200% no-repeat; animation: rc-scan 3.2s linear infinite }
+                            [data-rc-style="cybercore"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="cybercore"] .rc-amount{ text-shadow: -1px 0 rgba(255,42,109,.7), 1px 0 rgba(25,240,255,.7) }
+
+                            /* ---------------------------------------------------------------------
+                             * Synthwave — neon type, chrome numerals, RGB-split extrusion
+                             * ------------------------------------------------------------------- */
+                            [data-rc-style="synthwave"] :is(.rc-btn,.rc-seg button,.rc-chip,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.12em; font-size:14px }
+                            [data-rc-style="synthwave"] :is(.rc-card,.rc-panel) h3{ text-shadow: 0 0 8px rgba(255,62,165,.85); letter-spacing:.06em }
+                            [data-rc-style="synthwave"] .rc-amount{ background: linear-gradient(180deg,#ffffff 0%,#ffb3e6 40%,#ff3ea5 55%,#7a1a86 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 0 10px rgba(255,62,165,.6)) }
+                            [data-rc-style="synthwave"] .rc-price .rc-amount{ background: linear-gradient(180deg,#ffffff 0%,#ffd9f1 45%,#2a0a5e 100%); -webkit-background-clip:text; background-clip:text; filter:none }
+
+                            /* ---------------------------------------------------------------------
+                             * Graffiti — block-letter buttons, spray drips, tilted stickers with a peel
+                             * ------------------------------------------------------------------- */
+                            [data-rc-style="graffiti"] :is(.rc-card,.rc-panel,.rc-price){ border-radius: 6px 12px 7px 10px }
+                            [data-rc-style="graffiti"] :is(.rc-card,.rc-panel):nth-of-type(odd){ rotate:-1.2deg }
+                            [data-rc-style="graffiti"] :is(.rc-card,.rc-panel):nth-of-type(even){ rotate:1deg }
+                            [data-rc-style="graffiti"] :is(.rc-card,.rc-panel).rc-3d:is(:hover,:focus-visible){ rotate:0deg }
+                            [data-rc-style="graffiti"] .rc-btn{ letter-spacing:.04em; text-shadow: 2px 2px 0 var(--rc-acc2) }
+                            [data-rc-style="graffiti"] .rc-btn--acc{ overflow:visible }
+                            [data-rc-style="graffiti"] .rc-btn--acc::after{ content:""; position:absolute; left:0; right:0; top:100%; height:26px; pointer-events:none;
+                              background:
+                              radial-gradient(ellipse 3px 9px at 14% 9px, var(--rc-acc) 96%, transparent) no-repeat,
+                              radial-gradient(ellipse 3px 13px at 46% 13px, var(--rc-acc) 96%, transparent) no-repeat,
+                              radial-gradient(ellipse 3px 6px at 79% 6px, var(--rc-acc) 96%, transparent) no-repeat;
+                              background-size:100% 100% }
+                              [data-rc-style="graffiti"] :is(.rc-card,.rc-panel):not(.rc-tilt)::after{ content:""; position:absolute; right:-5px; bottom:-5px; width:24px; height:24px; pointer-events:none;
+                                background: linear-gradient(135deg, #e9e6dd 0%, #fff 49.5%, var(--rc-bg) 50%); border-top-left-radius:8px; box-shadow:-3px -3px 5px -2px rgba(0,0,0,.35);
+                                transition: width .25s ease-out, height .25s ease-out }
+                                [data-rc-style="graffiti"] :is(.rc-card,.rc-panel):not(.rc-tilt):hover::after{ width:40px; height:40px }
+                                [data-rc-style="graffiti"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="graffiti"] .rc-amount{ font-size:1.3em; letter-spacing:.02em }
+
+                                /* ---------------------------------------------------------------------
+                                 * Gothic — blackletter, rose window, crimson tracery
+                                 * ------------------------------------------------------------------- */
+                                [data-rc-style="gothic"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.14em; font-weight:600; font-size:13px }
+                                [data-rc-style="gothic"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="gothic"] .rc-amount{ font-weight:400; letter-spacing:.02em; font-size:1.3em }
+                                [data-rc-style="gothic"] .rc-price{ background: repeating-conic-gradient(from 0deg at 50% 100%, #7d0d19 0 7.5deg, #4d0710 7.5deg 15deg) }
+
+                                /* ---------------------------------------------------------------------
+                                 * Mixed Media — halftone cards, torn tape, riso misregistration
+                                 * ------------------------------------------------------------------- */
+                                [data-rc-style="mixed-media"] :is(.rc-card,.rc-panel){ background-image: radial-gradient(color-mix(in srgb, var(--rc-ink) 16%, transparent) 1px, transparent 1.3px); background-size:7px 7px }
+                                [data-rc-style="mixed-media"] :is(.rc-card,.rc-panel):nth-of-type(odd){ rotate:-.8deg }
+                                [data-rc-style="mixed-media"] :is(.rc-card,.rc-panel):nth-of-type(even){ rotate:.6deg }
+                                [data-rc-style="mixed-media"] :is(.rc-card,.rc-panel).rc-3d:is(:hover,:focus-visible){ rotate:0deg }
+                                [data-rc-style="mixed-media"] .rc-card::before{ content:""; position:absolute; top:-10px; right:18px; width:64px; height:20px; rotate:6deg; pointer-events:none;
+                                  background: color-mix(in srgb, var(--rc-acc) 82%, transparent); clip-path: polygon(0 0,100% 8%,96% 50%,100% 92%,0 100%,4% 50%) }
+                                  [data-rc-style="mixed-media"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="mixed-media"] .rc-amount{ font-size:1.05em; letter-spacing:-.01em }
+                                  [data-rc-style="mixed-media"] .rc-btn{ letter-spacing:.04em; font-size:14px }
+
+                                  /* ---------------------------------------------------------------------
+                                   * Wabi-Sabi — hand-thrown asymmetry, paper grain, kintsugi crack
+                                   * ------------------------------------------------------------------- */
+                                  [data-rc-style="wabi-sabi"] :is(.rc-btn,.rc-card,.rc-panel,.rc-price,.rc-input){ border-radius: 12px 17px 10px 19px / 16px 10px 18px 12px }
+                                  [data-rc-style="wabi-sabi"] :is(.rc-card,.rc-panel,.rc-price){ background-image: var(--rc-noise) }
+                                  [data-rc-style="wabi-sabi"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-weight:500; letter-spacing:.04em }
+                                  [data-rc-style="wabi-sabi"] .rc-card:not(.rc-tilt)::before{ content:""; position:absolute; right:0; top:0; width:56px; height:56px; pointer-events:none;
+                                    background:
+                                    linear-gradient(118deg, transparent 0 46%, #b8923e 46% 48%, transparent 48% 100%) right top / 100% 100% no-repeat,
+                                    linear-gradient(62deg, transparent 0 66%, #b8923e 66% 67.5%, transparent 67.5% 100%) right top / 62% 62% no-repeat }
+
+                                    /* ---------------------------------------------------------------------
+                                     * The 14 original styles — only 3D-specific touches
+                                     * ------------------------------------------------------------------- */
+                                    [data-rc-style="retro-pixel"] :is(.rc-tilt,.rc-3d){ transition-timing-function: steps(4,end) }
+                                    [data-rc-style="claymorphism"] .rc-3d{ transition: transform .35s var(--rc-ease), box-shadow .35s var(--rc-ease) }
+
+    /* ---------------------------------------------------------------------
+     * v1.4 — per-style adjustments for the 14 new themes
+     * ------------------------------------------------------------------- */
+    [data-rc-style="art-deco"]{ background-size:120px 120px }
+    [data-rc-style="bauhaus"],[data-rc-style="de-stijl"],[data-rc-style="pop-art"]{ background-size:auto }
+    [data-rc-style="memphis"]{ background-size:14px 14px, auto }
+    [data-rc-style="vaporwave"],[data-rc-style="frutiger-aero"],[data-rc-style="holographic"]{ background-repeat:no-repeat; background-size:100% 100% }
+    :root[data-rc-style="vaporwave"],:root[data-rc-style="frutiger-aero"],:root[data-rc-style="holographic"]{ background-attachment:fixed }
+
+    /* Art Deco — small caps, gold foil, stepped hard frame */
+    [data-rc-style="art-deco"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.18em; font-weight:600; font-size:13px }
+    [data-rc-style="art-deco"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="art-deco"] .rc-amount{ font-weight:600; letter-spacing:.06em; text-transform:uppercase }
+    [data-rc-style="art-deco"] :is(.rc-switch,.rc-switch i,.rc-chip,.rc-delta,.rc-progress,.rc-progress i,.rc-skeleton--circle){ border-radius:0 }
+    [data-rc-style="art-deco"] .rc-slider{ --rc-sr:0; --rc-sline:2px solid var(--rc-ink) }
+    [data-rc-style="art-deco"] .rc-btn--acc,[data-rc-style="art-deco"] .rc-price{ background-image: linear-gradient(135deg,#8a6b1a 0%,#ecd48c 32%,#bf9a3c 52%,#f4e2a0 74%,#8a6b1a 100%) }
+    [data-rc-style="art-deco"] .rc-btn--acc{ border-color:transparent }
+
+    /* Bauhaus — uppercase Futura, primary block accents, hard clip */
+    [data-rc-style="bauhaus"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ text-transform:uppercase; letter-spacing:.04em; font-weight:700 }
+    [data-rc-style="bauhaus"] :is(.rc-switch,.rc-switch i,.rc-chip,.rc-delta,.rc-progress,.rc-progress i,.rc-skeleton--circle){ border-radius:0 }
+    [data-rc-style="bauhaus"] .rc-slider{ --rc-sr:0; --rc-sline:3px solid var(--rc-ink) }
+    [data-rc-style="bauhaus"] .rc-card::before{ content:""; position:absolute; right:-3px; top:-3px; width:28px; height:28px; pointer-events:none; background:#f4c430; border:3px solid var(--rc-ink) }
+
+    /* Memphis — bouncy, multi-color offset, squiggle sway */
+    [data-rc-style="memphis"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ font-weight:700; letter-spacing:.02em }
+    [data-rc-style="memphis"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="memphis"] .rc-amount{ font-size:1.3em }
+    [data-rc-style="memphis"] .rc-btn:not(.rc-3d):hover{ transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--rc-acc) }
+    [data-rc-style="memphis"] .rc-3d{ animation: rc-sway 6s ease-in-out infinite }
+
+    /* Vaporwave — chrome numerals, RGB-split type, scanline */
+    [data-rc-style="vaporwave"] :is(.rc-btn,.rc-seg button,.rc-chip,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.12em; font-size:14px }
+    [data-rc-style="vaporwave"] :is(.rc-card,.rc-panel) h3{ text-shadow: -1px 0 rgba(1,205,254,.8), 1px 0 rgba(255,113,206,.8) }
+    [data-rc-style="vaporwave"] .rc-amount{ background: linear-gradient(180deg,#fff 0%,#ffd9f1 45%,#ff71ce 60%,#6a2a8a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter: drop-shadow(0 0 8px rgba(255,113,206,.6)) }
+    [data-rc-style="vaporwave"] :is(.rc-card,.rc-panel).rc-3d::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      background: linear-gradient(180deg, transparent 0 44%, rgba(255,113,206,.18) 50%, transparent 56% 100%) 0 -100% / 100% 200% no-repeat; animation: rc-scan 4s linear infinite }
+
+    /* Steampunk — riveted corners, brass gauge, serif caps */
+    [data-rc-style="steampunk"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.06em; font-weight:600 }
+    [data-rc-style="steampunk"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="steampunk"] .rc-amount{ font-weight:600; letter-spacing:.04em }
+    [data-rc-style="steampunk"] .rc-card::before{ content:""; position:absolute; right:12px; top:12px; width:22px; height:22px; border-radius:50%; pointer-events:none;
+      background: radial-gradient(circle, #f4e4bc 0 24%, var(--rc-acc) 26% 60%, #1a1208 62%);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--rc-acc) 50%, transparent) }
+
+    /* Art Nouveau — organic flowing radii, vine flourish */
+    [data-rc-style="art-nouveau"] :is(.rc-btn,.rc-card,.rc-panel,.rc-price,.rc-input){ border-radius: 28px 36px 28px 36px / 36px 28px 36px 28px }
+    [data-rc-style="art-nouveau"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-style:italic; font-weight:500; font-size:1.35em }
+    [data-rc-style="art-nouveau"] :is(.rc-btn,.rc-chip,.rc-seg button){ letter-spacing:.04em }
+
+    /* De Stijl — heavy grid, primary block fills, no rounding */
+    [data-rc-style="de-stijl"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ text-transform:uppercase; letter-spacing:.03em; font-weight:700 }
+    [data-rc-style="de-stijl"] :is(.rc-switch,.rc-switch i,.rc-chip,.rc-delta,.rc-progress,.rc-progress i,.rc-skeleton--circle){ border-radius:0 }
+    [data-rc-style="de-stijl"] .rc-slider{ --rc-sr:0; --rc-sline:5px solid var(--rc-ink) }
+    [data-rc-style="de-stijl"] .rc-card::before{ content:""; position:absolute; left:-5px; top:-5px; width:34px; height:34px; pointer-events:none; background:#f4c430; border:5px solid var(--rc-ink) }
+
+    /* Material — ripple, elevation tiers, uppercase buttons */
+    [data-rc-style="material"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"]){ text-transform:uppercase; letter-spacing:.06em; font-weight:600; font-size:14px }
+    [data-rc-style="material"] .rc-btn{ box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.24) }
+    [data-rc-style="material"] .rc-btn:hover{ box-shadow: 0 3px 6px rgba(0,0,0,.16), 0 3px 6px rgba(0,0,0,.23); transform: translateY(-1px) }
+    [data-rc-style="material"] .rc-btn::before{ background: radial-gradient(circle, rgba(255,255,255,.35), transparent 70%) }
+
+    /* Frutiger Aero — glossy bubble, water highlights, bouncy float */
+    [data-rc-style="frutiger-aero"] :is(.rc-card,.rc-panel,.rc-price) h3{ font-weight:700 }
+    [data-rc-style="frutiger-aero"] .rc-btn--acc{ background: linear-gradient(180deg, var(--rc-acc) 0%, color-mix(in srgb, var(--rc-acc) 70%, #fff) 45%, var(--rc-acc) 55%) }
+    [data-rc-style="frutiger-aero"] .rc-btn::before{ background: radial-gradient(60% 40% at 30% 8%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%) }
+    [data-rc-style="frutiger-aero"] .rc-3d{ animation: rc-float 6s ease-in-out infinite }
+
+    /* Dark Academia — serif drop caps, candle glow, fleuron */
+    [data-rc-style="dark-academia"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="dark-academia"] .rc-amount{ font-weight:600; letter-spacing:.02em; font-style:italic }
+    [data-rc-style="dark-academia"] .rc-card::before{ content:"\2766"; position:absolute; top:8px; right:12px; font-size:16px; line-height:1; pointer-events:none; color: color-mix(in srgb, var(--rc-acc) 60%, transparent) }
+
+    /* Cottagecore — stitched dashed, floral dot, gentle sway */
+    [data-rc-style="cottagecore"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="cottagecore"] .rc-amount{ font-style:italic; font-size:1.35em }
+    [data-rc-style="cottagecore"] .rc-3d{ animation: rc-sway 7s ease-in-out infinite }
+
+    /* Kawaii — bubbly squish, sparkle, rounded everything */
+    [data-rc-style="kawaii"] :is(.rc-card,.rc-panel,.rc-price) h3,[data-rc-style="kawaii"] .rc-amount{ font-weight:700; font-size:1.3em }
+    [data-rc-style="kawaii"] .rc-btn{ font-weight:700 }
+    [data-rc-style="kawaii"] .rc-btn--acc{ background: linear-gradient(180deg, #ffd0e6 0%, var(--rc-acc) 45%, #ff80b8 55%) }
+    [data-rc-style="kawaii"] .rc-3d{ animation: rc-breathe 4s ease-in-out infinite }
+
+    /* Pop Art — halftone cards, comic burst, bold outlines */
+    [data-rc-style="pop-art"] :is(.rc-card,.rc-panel){ background-image: radial-gradient(color-mix(in srgb, var(--rc-ink) 18%, transparent) 2px, transparent 2.5px); background-size:8px 8px }
+    [data-rc-style="pop-art"] :is(.rc-btn,.rc-chip,.rc-seg button,.rc-tabs [role="tab"],.rc-accordion summary){ text-transform:uppercase; letter-spacing:.02em }
+    [data-rc-style="pop-art"] .rc-btn{ text-shadow: 2px 2px 0 var(--rc-ink) }
+    [data-rc-style="pop-art"] .rc-btn--acc{ text-shadow: none }
+
+    /* Holographic — iridescent shifting accents, chrome numerals */
+    [data-rc-style="holographic"] :is(.rc-btn,.rc-seg button,.rc-chip,.rc-tabs [role="tab"],.rc-accordion summary){ letter-spacing:.1em; font-size:14px }
+    [data-rc-style="holographic"] .rc-amount{ background: linear-gradient(115deg,#b480ff,#80f0d0,#ffd080,#ff80b0,#80c0ff,#b480ff); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation: rc-holo 6s linear infinite; filter: drop-shadow(0 0 8px rgba(180,128,255,.6)) }
+    [data-rc-style="holographic"] .rc-btn--acc{ background: linear-gradient(115deg,#b480ff,#80f0d0,#ffd080,#ff80b0,#80c0ff,#b480ff); background-size:300% 100%; animation: rc-holo 6s linear infinite; color:#0a0a14 }
+
+                                    /* ---------------------------------------------------------------------
+                                     * Accessibility — pause every v1.3 ambient animation, and the page-level floor
+                                     * ------------------------------------------------------------------- */
+                                    @media (prefers-reduced-motion: reduce){
+                                      :root[data-rc-style]::before{ animation:none!important }
+                                      [data-rc-style] :is(.rc-3d,.rc-tilt){ animation:none!important; transition:none!important }
+                                    }

@@ -33,7 +33,7 @@ async function main() {
   assert(window.document.getElementById('rc-design-style').textContent.length > 1000, 'auto-injected stylesheet is non-trivial');
   assert(window.document.documentElement.hasAttribute('data-rc-style'), 'a default style is auto-applied on load, with no init() call');
   assert(window.document.documentElement.getAttribute('data-rc-style') === 'skeuomorphism', 'default auto-applied style is the first one (skeuomorphism)');
-  assert(RcDesign.version === '1.1.0', 'version metadata is 1.1.0');
+  assert(RcDesign.version === '1.4.0', 'version metadata is 1.4.0');
 
   assert(typeof RcDesign === 'object', 'window.RcDesign is exposed');
   assert(RcDesign.author === 'Raffaele Catapano', 'author metadata present');
