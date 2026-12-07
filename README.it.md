@@ -192,7 +192,7 @@ Dodici blocchi di progressive enhancement che reagiscono al dispositivo e alle p
 | `@supports (animation-timeline: scroll())` | Abilita il parallax scroll-driven nativo (senza JS).              |
 | `@supports (view-transition-name: none)`   | Hook nella View Transitions API per transizioni di pagina fluide. |
 
-### Componenti aggiunti nella 1.2.0
+### Componenti aggiunti nella 2.0.0
 
 ```html
 <!-- Tab -->
