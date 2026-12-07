@@ -38,7 +38,7 @@ const OUT_CSS = path.join(root, 'rc_design.css');
 const OUT_JS = path.join(root, 'rc_design.js');
 
 const BANNER =
-  '/*! RcDesign v1.4.0 | (c) 2026 Raffaele Catapano | ' +
+  '/*! RcDesign v2.0.0 | (c) 2026 Raffaele Catapano | ' +
   'https://github.com/MrGodLink/RcDesign | MIT License */';
 
 // Custom properties that are a live contract between the CSS and the
@@ -86,8 +86,16 @@ async function main() {
   const rawCss = readFileSync(SRC_CSS, 'utf8');
   const obfuscatedCss = obfuscateTokens(rawCss);
 
+  // NOTE: clean-css v5's level-2 optimizer crashes on the `@property`
+  // at-rule (clean-css is unmaintained and does not recognize @property,
+  // causing "Cannot read properties of undefined" in
+  // remove-unused-at-rules.js). The stylesheet uses @property for
+  // --rc-rb-angle. Level 2 is an optional, more aggressive pass; level 1
+  // already minifies whitespace, comments, selectors and semicolons,
+  // which is what matters for distribution. So we keep level 1 with
+  // specialComments:0 (the original intent) and disable level 2.
   const minifiedCssResult = new CleanCSS({
-    level: { 1: { specialComments: 0 }, 2: { all: true } }
+    level: { 1: { specialComments: 0 }, 2: false }
   }).minify(obfuscatedCss);
   if (minifiedCssResult.errors.length) {
     throw new Error('CSS build failed: ' + minifiedCssResult.errors.join('; '));

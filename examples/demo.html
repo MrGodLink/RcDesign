@@ -1,121 +1,166 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="light">
+<html lang="it" data-theme="light" data-rc-style="claymorphism">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RcDesign v1.4.0 – Showcase</title>
-    <!-- Sviluppo/integrazione: carica direttamente i SORGENTI (src/), così la
-         showcase mostra tutti i 47 stili SENZA dover lanciare `npm run build`.
-           - src/rc-design.css  fornisce i token CSS
-             (il JS sorgente ha CSS_TEXT vuoto, quindi il <link> è necessario).
-           - src/rc-design.js   fornisce l'engine + RcDesign.styles (47).
-         In produzione, dopo `npm run build`, sostituisci queste due righe con
-         il singolo tag (il build embedda il CSS, il <link> non serve più):
-           <script src="https://cdn.jsdelivr.net/gh/MrGodLink/RcDesign@1.4.0/rc_design.js" defer></script>
-    -->
+    <title>RcDesign v2.0.0 – Showcase (77 stili + 3D/motion)</title>
+
+    <!-- Sorgente leggibile della libreria (CSS + JS) — la demo gira in locale -->
     <link rel="stylesheet" href="../src/rc-design.css">
     <script src="../src/rc-design.js" defer></script>
 
     <style>
-        /* Layout della showcase (non interferisce con le variabili --rc-*) */
-        :root { --bg-page: #f4f4f5; --text-page: #18181b; }
-        [data-theme="dark"] { --bg-page: #09090b; --text-page: #fafafa; }
+        /* Layout della showcase — non usa le variabili --rc-* dei componenti */
+        :root { --bg-page: #f4f4f5; --text-page: #18181b; --rule: rgba(128,128,128,.25); }
+        [data-theme="dark"] { --bg-page: #09090b; --text-page: #fafafa; --rule: rgba(255,255,255,.12); }
 
         body {
             margin: 0;
             font-family: system-ui, -apple-system, sans-serif;
             background-color: var(--bg-page);
             color: var(--text-page);
-            padding: 2rem;
-            transition: background-color 0.3s, color 0.3s;
+            padding: clamp(1rem, 3vw, 2.5rem);
+            transition: background-color .3s, color .3s;
         }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+        header.top {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 1rem; flex-wrap: wrap;
+            margin-bottom: 1.5rem; padding-bottom: 1rem;
+            border-bottom: 1px solid var(--rule);
+        }
+        header.top h1 { margin: 0; font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 700; }
+        header.top .controls { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; font-size: .875rem; }
+        header.top select, header.top button {
+            padding: 8px 14px; border-radius: 8px;
+            border: 1px solid var(--rule); background: transparent;
+            color: inherit; cursor: pointer; font: inherit; font-weight: 600;
         }
 
-        h1 { margin: 0; font-size: 1.5rem; }
+        .legend { font-size: .8rem; opacity: .7; margin: 0 0 1.5rem; line-height: 1.5; }
 
-        .theme-toggle {
-            padding: 8px 16px;
-            border-radius: 8px;
-            border: 1px solid currentColor;
-            background: transparent;
-            color: inherit;
-            cursor: pointer;
-            font-weight: 600;
+        .section-title {
+            font-size: 1.15rem; font-weight: 700; margin: 2rem 0 .5rem;
+            padding-bottom: .35rem; border-bottom: 1px solid var(--rule);
         }
+        .section-sub { font-size: .85rem; opacity: .7; margin: 0 0 1rem; }
 
         .showcase-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+            gap: 1.5rem;
         }
-
         .style-section {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            padding: 1.25rem;
-            border-radius: 24px;
-            min-width: 0;
+            display: flex; flex-direction: column; gap: 1rem;
+            padding: 1.25rem; border-radius: 24px; min-width: 0;
         }
-
         .style-label {
-            font-size: 0.875rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            opacity: 0.7;
+            font-size: .75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .06em; opacity: .75;
+        }
+        .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        .row:last-child { margin-bottom: 0; }
+        .stack > * + * { margin-top: 12px; }
+
+        /* Playground primitive */
+        .playground {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            gap: 1.25rem;
+        }
+        .demo-card {
+            padding: 1rem; border-radius: 16px; min-height: 180px;
+            display: flex; flex-direction: column; gap: .75rem; align-items: flex-start; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .demo-card h4 { margin: 0 0 .25rem; font-size: .9rem; font-weight: 700; }
+        .demo-card p { margin: 0; font-size: .8rem; opacity: .8; line-height: 1.4; }
+        .demo-card .badge {
+            position: absolute; top: 8px; right: 8px; font-size: .65rem;
+            padding: 2px 8px; border-radius: 100px; background: rgba(0,0,0,.15);
+            text-transform: uppercase; letter-spacing: .05em;
         }
 
-        .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
-        .row:last-child { margin-bottom: 0; }
-        .stack > * + * { margin-top: 16px; }
+        /* Flip card face styling for the demo */
+        .rc-flip-demo { perspective: 1000px; width: 100%; height: 140px; }
+        .rc-flip-demo > .face {
+            position: absolute; inset: 0; backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 14px; padding: 1rem; text-align: center; font-weight: 600;
+        }
+        .rc-flip-demo > .face--back { transform: rotateY(180deg); }
+
+        /* Carousel demo slides */
+        .rc-carousel-3d { height: 160px; }
+        .rc-carousel-3d [data-3d-slide] {
+            width: 200px; height: 140px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.2rem;
+        }
+
+        /* Book demo */
+        .rc-book-demo { width: 100%; height: 160px; position: relative; }
+        .rc-book-demo [data-page] {
+            background: var(--rc-surf); color: var(--rc-ink);
+            border-radius: 8px; padding: 1rem; display: flex; align-items: center; justify-content: center;
+            font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+        }
+
+        /* Orbit demo */
+        .rc-orbit-demo { width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; }
+        .rc-orbit-demo > div { width: 40px; height: 40px; border-radius: 50%; }
 
         dialog.rc-modal { z-index: 9999; }
+
+        @media (max-width: 640px) {
+            header.top { flex-direction: column; align-items: stretch; }
+            header.top .controls { flex-direction: column; align-items: stretch; }
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>RcDesign v1.4.0 – Showcase completa (47 stili)</h1>
-        <button class="theme-toggle" id="theme-toggle">Cambia tema (chiaro/scuro)</button>
+    <header class="top">
+        <h1>RcDesign v2.0.0 — Showcase (77 stili + primitive 3D/motion)</h1>
+        <div class="controls">
+            <label>Stile di pagina:
+                <select id="page-style" aria-label="Stile di pagina"></select>
+            </label>
+            <button id="theme-toggle">Cambia tema</button>
+        </div>
     </header>
 
-    <main class="showcase-grid" id="showcase">
-        <!-- Le sezioni vengono generate via JS: ognuna ha il proprio data-rc-style -->
-    </main>
+    <p class="legend">
+        Ogni card applica il proprio <code>data-rc-style</code> in locale. La card in alto
+        usa <code>.rc-tilt .rc-3d</code> (passa il mouse). La pagina intera segue lo stile
+        scelto nel selettore in alto (visibili gli sfondi a livello pagina, es. il pavimento
+        neon del <code>synthwave</code>). Sotto lo showcase, un'area dedicata alle primitive
+        3D/motion introdotte in v2.0.
+    </p>
+
+    <main class="showcase-grid" id="showcase"></main>
+
+    <h2 class="section-title">Primitive 3D &amp; motion (v2.0)</h2>
+    <p class="section-sub">
+        Venti primitive oltre al tilt originale. Le nove che richiedono input puntatore/scroll
+        sono collegate automaticamente da <code>RcDesign.refresh()</code>. Le altre sono CSS puro.
+    </p>
+    <div class="playground" id="playground"></div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Gli stili arrivano dalla libreria: nessuna lista da tenere aggiornata
             const styles = RcDesign.styles;
-            const container = document.getElementById('showcase');
+            const showcase = document.getElementById('showcase');
+            const playground = document.getElementById('playground');
+            const pageSel = document.getElementById('page-style');
 
-            const bento = `
-                <div class="rc-bento">
-                    <div class="rc-bento__item" data-span="2x1"><h3>Header 2x1</h3><p>Span orizzontale</p></div>
-                    <div class="rc-bento__item" data-tint="acc"><h3>Accento</h3><p>Tinta primaria</p></div>
-                    <div class="rc-bento__item" data-span="1x2"><h3>Sidebar 1x2</h3><p>Span verticale</p></div>
-                    <div class="rc-bento__item"><h3>Normale</h3><p>Cella base</p></div>
-                    <div class="rc-bento__item" data-tint="acc2"><h3>Accento 2</h3><p>Tinta secondaria</p></div>
-                </div>`;
-
-            // 2. Card dei componenti di base
+            // 1. Card base (con tilt + 3D) per ogni stile
             const base = (style) => `
-                <div class="rc-card rc-tilt">
-                    <h3>Titolo card</h3>
-                    <p style="opacity: 0.8; margin-bottom: 16px;">Anteprima stile: <strong>${style}</strong></p>
+                <div class="rc-card rc-tilt rc-3d">
+                    <h3 data-z="2">Titolo card</h3>
+                    <p data-z="1" style="opacity:.8; margin-bottom:14px;">Stile: <strong>${style}</strong> &middot; hover per tilt + posa 3D</p>
 
-                    <div class="rc-seg" role="radiogroup" aria-label="Periodo" style="margin-bottom: 16px;">
+                    <div class="rc-seg" role="radiogroup" aria-label="Periodo" style="margin-bottom:14px;">
                         <button role="radio" aria-checked="true">Giorno</button>
                         <button role="radio" aria-checked="false">Settimana</button>
                         <button role="radio" aria-checked="false">Mese</button>
@@ -127,7 +172,7 @@
                         <button class="rc-btn rc-btn--hi">Highlight</button>
                     </div>
 
-                    <div class="row" style="gap: 16px;">
+                    <div class="row" style="gap:14px;">
                         <button class="rc-switch" aria-checked="true" aria-label="Switch attivo"></button>
                         <button class="rc-switch" aria-checked="false" aria-label="Switch inattivo"></button>
                         <button class="rc-chip" aria-pressed="true">Chip attivo</button>
@@ -135,110 +180,205 @@
                     </div>
 
                     <div class="rc-bars">
-                        <i style="height: 40%"></i><i style="height: 70%"></i><i style="height: 50%"></i><i style="height: 90%"></i><i style="height: 65%"></i>
+                        <i style="height:40%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:65%"></i>
                     </div>
 
-                    <nav class="rc-nav" style="max-width: 360px; margin-bottom: 16px;" aria-label="Navigazione demo">
+                    <nav class="rc-nav" style="max-width:320px; margin-bottom:14px;" aria-label="Nav demo">
                         <a href="#" data-icon="home" aria-current="page">Home</a>
                         <a href="#" data-icon="heart">Preferiti</a>
                         <a href="#" data-icon="user">Profilo</a>
                     </nav>
 
                     <div class="row">
-                        <button class="rc-btn rc-btn--block" data-toast="${style}">Attiva toast</button>
-                        <button class="rc-btn rc-btn--block" data-rc-open="modal-${style}">Apri modal</button>
+                        <button class="rc-btn rc-btn--block" data-toast="${style}">Toast</button>
+                        <button class="rc-btn rc-btn--block" data-rc-open="modal-${style}">Modale</button>
                     </div>
                 </div>
                 <dialog class="rc-modal" id="modal-${style}">
                     <div class="rc-dlg">
-                        <header><h2>Conferma azione</h2></header>
-                        <p>Esempio di <code>dialog.rc-modal</code> con lo stile <strong>${style}</strong>.</p>
-                        <div class="row" style="justify-content: flex-end; margin-top: 16px;">
+                        <header><h2>Conferma</h2></header>
+                        <p>Modale con stile <strong>${style}</strong>.</p>
+                        <div class="row" style="justify-content:flex-end; margin-top:14px;">
                             <button class="rc-btn" data-rc-close>Annulla</button>
                             <button class="rc-btn rc-btn--acc" data-rc-close data-toast="${style}">Conferma</button>
                         </div>
                     </div>
                 </dialog>`;
 
-            // 3. Card dei componenti introdotti in 1.2.0
-            const extra = (style) => `
-                <div class="rc-card stack">
-                    <h3>Nuovi componenti</h3>
+            // 2. Selettore stile di pagina
+            styles.forEach((name) => pageSel.add(new Option(name, name)));
+            pageSel.value = document.documentElement.getAttribute('data-rc-style') || styles[0];
+            pageSel.addEventListener('change', () => RcDesign.use(pageSel.value));
 
-                    <div class="rc-dd" id="dd-${style}">
-                        <button class="rc-btn" aria-haspopup="menu" aria-expanded="false">Azioni ▾</button>
-                        <div class="rc-dd__menu" role="menu" hidden>
-                            <button role="menuitem" data-value="Modifica">Modifica</button>
-                            <button role="menuitem" data-value="Duplica">Duplica</button>
-                            <button role="menuitem" disabled>Archivia</button>
-                            <button role="menuitem" data-value="Elimina">Elimina</button>
-                        </div>
-                    </div>
-                    <span id="picked-${style}" aria-live="polite"></span>
-
-                    <div class="rc-tabs">
-                        <div role="tablist" aria-label="Tab ${style}">
-                            <button role="tab" id="tab-${style}-1" aria-controls="panel-${style}-1" aria-selected="true">Uno</button>
-                            <button role="tab" id="tab-${style}-2" aria-controls="panel-${style}-2" aria-selected="false">Due</button>
-                            <button role="tab" id="tab-${style}-3" aria-controls="panel-${style}-3" aria-selected="false">Tre</button>
-                        </div>
-                        <div role="tabpanel" id="panel-${style}-1" aria-labelledby="tab-${style}-1">Pannello uno</div>
-                        <div role="tabpanel" id="panel-${style}-2" aria-labelledby="tab-${style}-2" hidden>Pannello due</div>
-                        <div role="tabpanel" id="panel-${style}-3" aria-labelledby="tab-${style}-3" hidden>Pannello tre</div>
-                    </div>
-
-                    <div class="rc-accordion" data-single>
-                        <details open><summary>Prima voce</summary><div class="rc-accordion__body">Una sola voce aperta alla volta (<code>data-single</code>).</div></details>
-                        <details><summary>Seconda voce</summary><div class="rc-accordion__body">Contenuto della seconda voce.</div></details>
-                    </div>
-
-                    <div>
-                        <label for="vol-${style}">Volume: <output id="out-${style}">40</output></label>
-                        <input type="range" class="rc-slider" id="vol-${style}" min="0" max="100" value="40" data-output="out-${style}">
-                    </div>
-
-                    <div class="rc-progress" role="progressbar" aria-label="Avanzamento" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" style="--rc-n: 65"><i></i></div>
-
-                    <input class="rc-input" type="text" placeholder="Campo di testo" aria-label="Campo di testo ${style}">
-
-                    <div class="row" aria-busy="true" style="flex-wrap: nowrap; gap: 14px;">
-                        <span class="rc-skeleton rc-skeleton--circle" style="flex: none;" aria-hidden="true"></span>
-                        <div style="flex: 1;">
-                            <span class="rc-skeleton rc-skeleton--text" aria-hidden="true"></span>
-                            <span class="rc-skeleton rc-skeleton--text" style="width: 60%;" aria-hidden="true"></span>
-                        </div>
-                    </div>
-
-                    <span class="rc-tip" data-pos="bottom">
-                        <button class="rc-btn" aria-describedby="tip-${style}">Tooltip</button>
-                        <span id="tip-${style}" role="tooltip">Suggerimento (data-pos="bottom")</span>
-                    </span>
-                </div>`;
-
+            // 3. Render di tutte le sezioni stile
             styles.forEach((style) => {
                 const section = document.createElement('section');
                 section.className = 'style-section';
-                // L'attributo data-rc-style attiva i token CSS dello stile
                 section.setAttribute('data-rc-style', style);
-                section.innerHTML = `<span class="style-label">${style}</span>${style === 'bento-grid' ? bento : base(style)}${extra(style)}`;
-                container.appendChild(section);
-
-                section.querySelector('.rc-dd').addEventListener('rc:select', (e) => {
-                    section.querySelector('[id^="picked-"]').textContent = 'Scelto: ' + e.detail.value;
-                });
+                section.innerHTML = `<span class="style-label">${style}</span>${base(style)}`;
+                showcase.appendChild(section);
             });
 
-            // 4. Il toast vive su <body> e usa lo stile a livello di pagina (<html>)
-            container.addEventListener('click', (e) => {
+            // 4. Primitive 3D/motion — una demo-card per ciascuna
+            const primitives = [
+                { id: 'flip', label: 'rc-flip', kind: 'JS+CSS', html: `
+                    <div class="rc-flip-demo rc-flip" tabindex="0" role="button" aria-label="Flip card">
+                        <div class="face">Clicca per girare</div>
+                        <div class="face face--back" data-back"> Retro </div>
+                    </div>
+                    <p>Click / Enter / Spazio per flip 180°.</p>` },
+
+                { id: 'cube', label: 'rc-cube', kind: 'CSS', html: `
+                    <div class="rc-cube">
+                        <div>
+                            <div data-face="front">1</div>
+                            <div data-face="back">2</div>
+                            <div data-face="right">3</div>
+                            <div data-face="left">4</div>
+                            <div data-face="top">5</div>
+                            <div data-face="bottom">6</div>
+                        </div>
+                    </div>
+                    <p>Cubo 6 facce, rotazione automatica.</p>` },
+
+                { id: 'fold', label: 'rc-fold', kind: 'CSS', html: `
+                    <div class="rc-card rc-fold" style="padding:1rem;">
+                        <h4>Piega origami</h4>
+                        <p>Hover: rotateX(-35deg).</p>
+                    </div>` },
+
+                { id: 'carousel', label: 'rc-carousel-3d', kind: 'JS+CSS', html: `
+                    <div class="rc-carousel-3d" tabindex="0">
+                        <div data-3d-slide>1</div>
+                        <div data-3d-slide>2</div>
+                        <div data-3d-slide>3</div>
+                        <div data-3d-slide>4</div>
+                        <div data-3d-slide>5</div>
+                    </div>
+                    <p>Frecce ← → o click sulle slide laterali.</p>
+                    <div class="row">
+                        <button class="rc-btn" data-3d-prev>‹ Prec</button>
+                        <button class="rc-btn" data-3d-next>Succ ›</button>
+                    </div>` },
+
+                { id: 'book', label: 'rc-book', kind: 'JS+CSS', html: `
+                    <div class="rc-book-demo rc-book" tabindex="0">
+                        <div data-page>Pagina 1</div>
+                        <div data-page>Pagina 2</div>
+                        <div data-page>Pagina 3</div>
+                    </div>
+                    <p>Click = avanti · Shift+click = indietro · Frecce.</p>` },
+
+                { id: 'orbit', label: 'rc-orbit', kind: 'CSS', html: `
+                    <div class="rc-orbit-demo rc-orbit">
+                        <div data-orbit-r="1" style="background:var(--rc-acc)"></div>
+                        <div data-orbit-r="2" style="background:var(--rc-acc2)"></div>
+                        <div data-orbit-r="3" style="background:var(--rc-acc)"></div>
+                        <div data-orbit-r="4" style="background:var(--rc-acc2)"></div>
+                        <div data-orbit-r="5" style="background:var(--rc-acc)"></div>
+                        <div data-orbit-r="6" style="background:var(--rc-acc2)"></div>
+                    </div>
+                    <p>Sei figli in orbita attorno al centro.</p>` },
+
+                { id: 'magnet', label: 'rc-magnet', kind: 'JS', html: `
+                    <button class="rc-btn rc-btn--acc rc-magnet" data-magnet="0.4">Bottone magnetico</button>
+                    <p>Si sposta verso il cursore (mouse only).</p>` },
+
+                { id: 'spotlight', label: 'rc-spotlight', kind: 'JS', html: `
+                    <div class="rc-card rc-spotlight" style="padding:1rem; min-height:100px;">
+                        <h4>Spotlight</h4>
+                        <p>Highlight radiale segue il cursore.</p>
+                    </div>` },
+
+                { id: 'drag', label: 'rc-drag-3d', kind: 'JS', html: `
+                    <div class="rc-card rc-drag-3d" style="padding:1rem; min-height:100px; cursor:grab;">
+                        <h4>Trascina per ruotare</h4>
+                        <p>Pointer-drag → rotateX/rotateY (±80°).</p>
+                    </div>` },
+
+                { id: 'parallax', label: 'rc-parallax', kind: 'JS fallback', html: `
+                    <div class="rc-card rc-parallax" data-depth="2" style="padding:1rem; min-height:100px;">
+                        <h4>Parallax scroll</h4>
+                        <p>Scroll nativo o JS fallback (data-depth).</p>
+                    </div>` },
+
+                { id: 'ripple', label: 'rc-ripple', kind: 'JS+CSS', html: `
+                    <button class="rc-btn rc-btn--acc rc-ripple">Clicca per ripple</button>
+                    <p>Ripple dall'origine del click.</p>` },
+
+                { id: 'marquee', label: 'rc-marquee', kind: 'CSS', html: `
+                    <div class="rc-marquee" style="border:1px solid var(--rc-border); border-radius:8px; padding:8px;">
+                        <span>★ Marquee infinito · </span>
+                        <span>★ Marquee infinito · </span>
+                        <span>★ Marquee infinito · </span>
+                        <span>★ Marquee infinito · </span>
+                    </div>
+                    <p>Scroll orizzontale infinito (CSS).</p>` },
+
+                { id: 'typewriter', label: 'rc-typewriter', kind: 'CSS', html: `
+                    <div class="rc-typewriter" style="--rc-tw-max:24ch; font-family:monospace; font-weight:600;">
+                        Scrivo come una macchina…
+                    </div>
+                    <p>Reveal a macchina da scrivere + caret.</p>` },
+
+                { id: 'reveal', label: 'rc-reveal', kind: 'CSS', html: `
+                    <div class="rc-card rc-reveal" style="padding:1rem; min-height:100px;">
+                        <h4>Scroll reveal</h4>
+                        <p>Fade + lift allo scroll (animation-timeline).</p>
+                    </div>` },
+
+                { id: 'neon', label: 'rc-neon', kind: 'CSS', html: `
+                    <div class="rc-neon" style="font-size:1.4rem; font-weight:800; color:var(--rc-acc);">
+                        NEON FLICKER
+                    </div>
+                    <p>Glow multistrato + flicker.</p>` },
+
+                { id: 'particles', label: 'rc-particles', kind: 'CSS', html: `
+                    <div class="rc-card rc-particles" data-kind="snow" style="padding:1rem; min-height:120px;">
+                        <h4>Neve</h4>
+                        <p>data-kind="snow" · "confetti" · "fireflies".</p>
+                    </div>` },
+
+                { id: 'rainbow', label: 'rc-rainbow-border', kind: 'CSS', html: `
+                    <div class="rc-card rc-rainbow-border" style="padding:1rem; min-height:100px;">
+                        <h4>Bordo arcobaleno</h4>
+                        <p>Gradiente conico animato (@property).</p>
+                    </div>` },
+
+                { id: 'shine', label: 'rc-shine', kind: 'CSS', html: `
+                    <div class="rc-card rc-shine" style="padding:1rem; min-height:100px;">
+                        <h4>Shine sweep</h4>
+                        <p>Hover: sweep luminoso diagonale.</p>
+                    </div>` },
+
+                { id: 'tilt-3d', label: 'rc-tilt + rc-3d', kind: 'JS+CSS', html: `
+                    <div class="rc-card rc-tilt rc-3d" style="padding:1rem; min-height:100px;">
+                        <h4 data-z="2">Tilt + 3D</h4>
+                        <p data-z="1">Originali v1.0 — hover per inclinare e sollevare.</p>
+                    </div>` }
+            ];
+
+            primitives.forEach((p) => {
+                const card = document.createElement('div');
+                card.className = 'demo-card rc-card';
+                card.innerHTML = `
+                    <span class="badge">${p.kind}</span>
+                    <h4>${p.label}</h4>
+                    ${p.html}`;
+                playground.appendChild(card);
+            });
+
+            // 5. Toast delegato
+            document.body.addEventListener('click', (e) => {
                 const t = e.target.closest('[data-toast]');
                 if (!t) return;
                 RcDesign.toast('Azione eseguita (' + t.dataset.toast + ')', { duration: 2500 });
             });
 
-            // 5. Collega il markup generato dinamicamente
+            // 6. Collega tutto il markup generato
             RcDesign.refresh(document);
 
-            // 6. Tema globale chiaro/scuro (setColorMode imposta data-theme su <html>)
+            // 7. Tema globale chiaro/scuro
             document.getElementById('theme-toggle').addEventListener('click', () => {
                 const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
                 RcDesign.setColorMode(next);

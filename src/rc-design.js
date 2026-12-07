@@ -1,5 +1,5 @@
 /*!
- * RcDesign — a single-file engine for 47 UI design styles:
+ * RcDesign — a single-file engine for 77 UI design styles:
  * Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism,
  * Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI,
  * Aurora, Retro Pixel, Cyberpunk, Dark OLED,
@@ -7,7 +7,12 @@
  * Luxury, Editorial, Y2K, Ethereal, Bohemian, Anthropomorphic, Victorian,
  * Cybercore, Synthwave, Graffiti, Gothic, Mixed Media, Wabi-Sabi,
  * Art Deco, Bauhaus, Memphis, Vaporwave, Steampunk, Art Nouveau, De Stijl,
- * Material, Frutiger Aero, Dark Academia, Cottagecore, Kawaii, Pop Art, Holographic.
+ * Material, Frutiger Aero, Dark Academia, Cottagecore, Kawaii, Pop Art, Holographic,
+ * Constructivism, Futurism, Streamline Moderne, Mid-Century, Dadaism, Atompunk,
+ * Cassette Futurism, Dieselpunk, Ukiyo-e, Chinese Imperial, Islamic Geometric,
+ * Mughal, Byzantine, Celtic, Mesoamerican, Mediterranean, Solarpunk,
+ * Corporate Memphis, Glitch Art, Liminal, Grunge, Punk, Noir, Weirdcore,
+ * Old Money, Gothic Lolita, Miami Deco, Nautical, Scandi, Biophilic.
  *
  * Author: Raffaele Catapano — https://github.com/MrGodLink
  * Repository: https://github.com/MrGodLink/RcDesign
@@ -21,26 +26,30 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '1.4.0';
+  var VERSION = '2.0.0';
 
   // The full registry. use(name) / init({style:name}) validate against this,
   // and examples/demo.html reads RcDesign.styles to auto-showcase every entry.
   // Keep this list in sync with the [data-rc-style="..."] blocks in rc-design.css.
   var STYLES = [
-    /* ---- 14 original (v1.0) ---- */
     'skeuomorphism', 'neumorphism', 'glassmorphism', 'claymorphism',
     'brutalism', 'minimalism', 'maximalism', 'liquid-glass',
     'bento-grid', 'spatial-ui',
     'aurora', 'retro-pixel', 'cyberpunk', 'dark-oled',
-    /* ---- 19 added in v1.3 ---- */
     'swiss', 'surrealism', 'neo-brutalism', 'neo-classic', 'scrapbook',
     'sketchup', 'luxury', 'editorial', 'y2k', 'ethereal', 'bohemian',
     'anthropomorphic', 'victorian', 'cybercore', 'synthwave', 'graffiti',
     'gothic', 'mixed-media', 'wabi-sabi',
-    /* ---- 14 added in v1.4 ---- */
     'art-deco', 'bauhaus', 'memphis', 'vaporwave', 'steampunk',
     'art-nouveau', 'de-stijl', 'material', 'frutiger-aero', 'dark-academia',
-    'cottagecore', 'kawaii', 'pop-art', 'holographic'
+    'cottagecore', 'kawaii', 'pop-art', 'holographic',
+    'constructivism', 'futurism', 'streamline-moderne', 'mid-century',
+    'dadaism', 'atompunk', 'cassette-futurism', 'dieselpunk',
+    'ukiyo-e', 'chinese-imperial', 'islamic-geometric', 'mughal',
+    'byzantine', 'celtic', 'mesoamerican', 'mediterranean',
+    'solarpunk', 'corporate-memphis', 'glitch-art', 'liminal',
+    'grunge', 'punk', 'noir', 'weirdcore',
+    'old-money', 'gothic-lolita', 'miami-deco', 'nautical', 'scandi', 'biophilic'
   ];
 
   var ICONS = {
@@ -53,6 +62,8 @@
 
   var styleInjected = false;
   var tiltBound = [];
+  var parallaxBound = [];
+  var parallaxScrollReady = false;
 
   /* Replaced by build/build.mjs with the minified contents of
      rc-design.css, so the distributed rc_design.js works standalone
@@ -67,6 +78,14 @@
     var d = ICONS[name];
     if (!d) return '';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+
+  function reducedMotion() {
+    return !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function coarsePointer() {
+    return !!(global.matchMedia && global.matchMedia('(pointer: coarse)').matches);
   }
 
   function injectStyle() {
@@ -238,8 +257,7 @@
     if (el.__rcReady || tiltBound.indexOf(el) !== -1) return;
     el.__rcReady = true;
     tiltBound.push(el);
-    var reduced = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (reducedMotion() || coarsePointer()) return;
     el.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       var r = el.getBoundingClientRect();
@@ -247,6 +265,8 @@
       var y = (e.clientY - r.top) / r.height;
       el.style.setProperty('--rc-ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
       el.style.setProperty('--rc-rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+      el.style.setProperty('--rc-mx', (x * 100).toFixed(1) + '%');
+      el.style.setProperty('--rc-my', (y * 100).toFixed(1) + '%');
     });
     el.addEventListener('pointerleave', function () {
       el.style.removeProperty('--rc-rx');
@@ -373,6 +393,208 @@
     sync();
   }
 
+  /* ---- flip card: toggle [data-flipped] on click / Enter / Space ----------- */
+  /* CSS handles the rotateY(180deg); we just flip the attribute and a11y.    */
+
+  function setupFlip(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    function toggle() {
+      var on = el.hasAttribute('data-flipped');
+      if (on) el.removeAttribute('data-flipped');
+      else el.setAttribute('data-flipped', '');
+      el.setAttribute('aria-pressed', String(!on));
+    }
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  }
+
+  /* ---- book: turn pages sequentially via [data-turned] --------------------- */
+  /* Clicking the book turns the topmost un-turned page; Shift+click reverses. */
+
+  function setupBook(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    var pages = qsa('[data-page]', el);
+    function current() {
+      var i = 0;
+      while (i < pages.length && pages[i].hasAttribute('data-turned')) i++;
+      return i;
+    }
+    function turn(forward) {
+      var i = current();
+      if (forward) {
+        if (i < pages.length) pages[i].setAttribute('data-turned', '');
+      } else {
+        if (i > 0) pages[i - 1].removeAttribute('data-turned');
+      }
+    }
+    el.addEventListener('click', function (e) { turn(!e.shiftKey); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); turn(true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(false); }
+    });
+  }
+
+  /* ---- 3D carousel: assign [data-3d-pos] to each [data-3d-slide] ----------- */
+  /* prev/next via click on [data-3d-prev]/[data-3d-next], arrow keys, or API. */
+
+  function setupCarousel3d(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    var slides = qsa('[data-3d-slide]', el);
+    if (!slides.length) return;
+    var index = 0;
+
+    function render() {
+      var n = slides.length;
+      slides.forEach(function (s, i) {
+        var rel = i - index;
+        /* wrap into [-n/2, +n/2] for symmetric positioning */
+        if (rel > n / 2) rel -= n;
+        if (rel < -n / 2) rel += n;
+        s.setAttribute('data-3d-pos', String(rel));
+      });
+      el.style.setProperty('--rc-3d-i', String(index));
+    }
+    function go(i) { index = ((i % slides.length) + slides.length) % slides.length; render(); }
+    function next() { go(index + 1); }
+    function prev() { go(index - 1); }
+
+    qsa('[data-3d-next]', el).forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); next(); });
+    });
+    qsa('[data-3d-prev]', el).forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); prev(); });
+    });
+    slides.forEach(function (s) {
+      s.addEventListener('click', function () {
+        var i = slides.indexOf(s);
+        if (i !== index) go(i);
+      });
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+    if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+
+    el.rcNext = next;
+    el.rcPrev = prev;
+    el.rcGo = go;
+    render();
+  }
+
+  /* ---- magnet: button drifts toward the cursor (--rc-mx-off / --rc-my-off) -- */
+
+  function setupMagnet(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    if (reducedMotion() || coarsePointer()) return;
+    var strength = Number(el.dataset.magnet) || 0.3;
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = el.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      el.style.setProperty('--rc-mx-off', ((e.clientX - cx) * strength).toFixed(1) + 'px');
+      el.style.setProperty('--rc-my-off', ((e.clientY - cy) * strength).toFixed(1) + 'px');
+    });
+    el.addEventListener('pointerleave', function () {
+      el.style.removeProperty('--rc-mx-off');
+      el.style.removeProperty('--rc-my-off');
+    });
+  }
+
+  /* ---- spotlight: cursor-tracked radial highlight (--rc-mx / --rc-my) ------- */
+
+  function setupSpotlight(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    if (reducedMotion() || coarsePointer()) return;
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--rc-mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      el.style.setProperty('--rc-my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
+  /* ---- drag-3d: pointer-drag rotation (--rc-drag-x / --rc-drag-y) ----------- */
+
+  function setupDrag3d(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    if (reducedMotion()) return;
+    var rx = 0, ry = 0, dragging = false, lastX = 0, lastY = 0;
+    function apply() {
+      el.style.setProperty('--rc-drag-x', rx.toFixed(1) + 'deg');
+      el.style.setProperty('--rc-drag-y', ry.toFixed(1) + 'deg');
+    }
+    el.addEventListener('pointerdown', function (e) {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      el.setPointerCapture && el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      ry += dx * 0.4;
+      rx -= dy * 0.4;
+      rx = Math.max(-80, Math.min(80, rx));
+      apply();
+    });
+    function end() { dragging = false; }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('pointerleave', end);
+  }
+
+  /* ---- parallax: scroll-driven translateY fallback when the native          */
+  /* animation-timeline: scroll() is unavailable. Honors [data-depth="1..3"].  */
+
+  function parallaxScroll() {
+    var y = global.scrollY || 0;
+    parallaxBound.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var depth = Number(el.dataset.depth) || 1;
+      var mult = depth === 3 ? 0.2 : depth === 2 ? 0.12 : 0.06;
+      var center = r.top + r.height / 2 - global.innerHeight / 2;
+      el.style.setProperty('--rc-py', (center * mult * -0.5).toFixed(1) + 'px');
+    });
+  }
+
+  function setupParallax(el) {
+    if (el.__rcReady || parallaxBound.indexOf(el) !== -1) return;
+    el.__rcReady = true;
+    if (reducedMotion()) return;
+    /* If the browser supports scroll-driven animations natively, CSS already
+       handles the transform via animation-timeline; skip the JS fallback. */
+    if (global.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()')) return;
+    parallaxBound.push(el);
+    if (!parallaxScrollReady) {
+      parallaxScrollReady = true;
+      global.addEventListener('scroll', parallaxScroll, { passive: true });
+      global.addEventListener('resize', parallaxScroll, { passive: true });
+    }
+    parallaxScroll();
+  }
+
+  /* ---- ripple: click origin feeds --rc-rx / --rc-ry ------------------------ */
+
+  function setupRipple(el) {
+    if (el.__rcReady) return;
+    el.__rcReady = true;
+    el.addEventListener('pointerdown', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--rc-rx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      el.style.setProperty('--rc-ry', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
   /* ---- scan / refresh: wire up any matching elements in `root` -------------- */
 
   function refresh(root) {
@@ -385,6 +607,15 @@
     qsa('.rc-accordion', root).forEach(setupAccordion);
     qsa('.rc-dd', root).forEach(setupDropdown);
     qsa('.rc-slider', root).forEach(setupSlider);
+    /* v2.0 motion / 3D primitives that need a JS driver */
+    qsa('.rc-flip', root).forEach(setupFlip);
+    qsa('.rc-book', root).forEach(setupBook);
+    qsa('.rc-carousel-3d', root).forEach(setupCarousel3d);
+    qsa('.rc-magnet', root).forEach(setupMagnet);
+    qsa('.rc-spotlight', root).forEach(setupSpotlight);
+    qsa('.rc-drag-3d', root).forEach(setupDrag3d);
+    qsa('.rc-parallax', root).forEach(setupParallax);
+    qsa('.rc-ripple', root).forEach(setupRipple);
     setupModalTriggers(root);
   }
 
@@ -434,5 +665,4 @@
   } else {
     autoStart();
   }
-
 }(typeof window !== 'undefined' ? window : this));
