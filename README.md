@@ -209,7 +209,7 @@ All seventy-seven styles, grouped by family.
 | `scandi`           | Nordic hygge, pale wood, muted sage, generous whitespace.                 |
 | `biophilic`        | Nature-integrated, moss green & earth, organic curves, living surfaces.   |
 
-Component markup (buttons, nav, cards, toggle, segmented control, chips, tooltip, modal, bento grid, tilt/3D) is documented in full in [`skills/rc-design/SKILL.md`](./skills/rc-design/SKILL.md). The components added in 1.2.0 are below.
+Component markup (buttons, nav, cards, toggle, segmented control, chips, tooltip, modal, bento grid, tilt/3D) is documented in full in [`skills/rc-design/SKILL.md`](./skills/rc-design/SKILL.md). The components added in 2.0.0 are below.
 
 ### 3D & motion primitives (v2.0)
 
