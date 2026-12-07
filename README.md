@@ -257,7 +257,7 @@ Twelve progressive-enhancement blocks react to the visitor's device and preferen
 | `@supports (animation-timeline: scroll())` | Enables native scroll-driven parallax (no JS).                    |
 | `@supports (view-transition-name: none)`   | Hooks into the View Transitions API for smooth page transitions.  |
 
-### Components added in 1.2.0
+### Components added in 2.0.0
 
 ```html
 <!-- Tabs -->
