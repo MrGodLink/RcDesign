@@ -1,7 +1,7 @@
 {
   "name": "rc-design",
-  "description": "RcDesign — apply 47 UI design styles (Skeuomorphism, Neumorphism, Glassmorphism, Claymorphism, Brutalism, Minimalism, Maximalism, Liquid Glass, Bento Grid, Spatial UI, Aurora, Retro Pixel, Cyberpunk, Dark OLED, Swiss, Surrealism, Neo-Brutalism, Neo-Classic, Scrapbook, SketchUp, Luxury, Editorial, Y2K, Ethereal, Bohemian, Anthropomorphic, Victorian, Cybercore, Synthwave, Graffiti, Gothic, Mixed Media, Wabi-Sabi, Art Deco, Bauhaus, Memphis, Vaporwave, Steampunk, Art Nouveau, De Stijl, Material, Frutiger Aero, Dark Academia, Cottagecore, Kawaii, Pop Art, Holographic) to any page with one script and one CSS file. Each style ships its own 3D depth tokens (--rc-persp/--rc-3d-hover/--rc-shadow-3d). Includes tabs, accordion, dropdown, slider, skeleton, input and progress components.",
-  "version": "1.4.0",
+  "description": "RcDesign — apply 77 ready-made UI design styles — tactile & material ",
+  "version": "2.0.0",
   "author": {
     "name": "Raffaele Catapano",
     "url": "https://github.com/MrGodLink"
@@ -64,9 +64,40 @@
     "holographic",
     "tabs",
     "accordion",
-    "dropdown"
+    "dropdown",
+    "constructivism",
+    "futurism",
+    "streamline-moderne",
+    "mid-century",
+    "dadaism",
+    "atompunk",
+    "cassette-futurism",
+    "dieselpunk",
+    "ukiyo-e",
+    "chinese-imperial",
+    "islamic-geometric",
+    "mughal",
+    "byzantine",
+    "celtic",
+    "mesoamerican",
+    "mediterranean",
+    "solarpunk",
+    "corporate-memphis",
+    "glitch-art",
+    "liminal",
+    "grunge",
+    "punk",
+    "noir",
+    "weirdcore",
+    "old-money",
+    "gothic-lolita",
+    "miami-deco",
+    "nautical",
+    "scandi",
+    "biophilic"
   ],
   "skills": [
     "./skills/rc-design"
   ]
 }
+
